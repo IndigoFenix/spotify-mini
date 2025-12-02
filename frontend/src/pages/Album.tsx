@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { Play, Heart, MoreHorizontal } from 'lucide-react';
+import { Play, Pause } from 'lucide-react';
 import { albumService } from '../services/api';
 import type { Album as AlbumType, Track } from '../types';
 import { TrackList } from '../components/TrackList';
@@ -11,7 +11,7 @@ export function Album() {
   const [album, setAlbum] = useState<AlbumType | null>(null);
   const [tracks, setTracks] = useState<Track[]>([]);
   const [loading, setLoading] = useState(true);
-  const { playTrack } = usePlayer();
+  const { playTrack, currentTrack, isPlaying, togglePlay } = usePlayer();
 
   useEffect(() => {
     if (id) {
@@ -39,8 +39,13 @@ export function Album() {
     );
   };
 
-  const handlePlayAll = () => {
-    if (tracks.length > 0) {
+  const isTrackFromAlbum = currentTrack && tracks.some(t => t.id === currentTrack.id);
+  const isAlbumPlaying = isTrackFromAlbum && isPlaying;
+
+  const handlePlayPause = () => {
+    if (isTrackFromAlbum) {
+      togglePlay();
+    } else if (tracks.length > 0) {
       playTrack(tracks[0], tracks);
     }
   };
@@ -94,17 +99,15 @@ export function Album() {
 
       <div className="flex items-center gap-6 mb-6 py-4">
         <button
-          onClick={handlePlayAll}
+          onClick={handlePlayPause}
           disabled={tracks.length === 0}
           className="w-14 h-14 bg-[#1db954] rounded-full flex items-center justify-center hover:scale-105 hover:bg-[#1ed760] transition-all shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
         >
-          <Play size={28} className="text-black ml-1" fill="black" />
-        </button>
-        <button className="text-[#b3b3b3] hover:text-white transition-colors hover:scale-105">
-          <Heart size={35} strokeWidth={1.5} />
-        </button>
-        <button className="text-[#b3b3b3] hover:text-white transition-colors">
-          <MoreHorizontal size={32} />
+          {isAlbumPlaying ? (
+            <Pause size={28} className="text-black" fill="black" />
+          ) : (
+            <Play size={28} className="text-black ml-1" fill="black" />
+          )}
         </button>
       </div>
 

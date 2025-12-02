@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { Play, Trash2, Edit2, Music, MoreHorizontal } from 'lucide-react';
+import { Play, Pause, Trash2, Edit2, Music } from 'lucide-react';
 import { playlistService } from '../services/api';
 import type { Playlist as PlaylistType, Track } from '../types';
 import { TrackList } from '../components/TrackList';
@@ -11,7 +11,7 @@ export function Playlist() {
   const navigate = useNavigate();
   const [playlist, setPlaylist] = useState<PlaylistType | null>(null);
   const [loading, setLoading] = useState(true);
-  const { playTrack } = usePlayer();
+  const { playTrack, currentTrack, isPlaying, togglePlay } = usePlayer();
 
   useEffect(() => {
     if (id) {
@@ -50,8 +50,13 @@ export function Playlist() {
     });
   };
 
-  const handlePlayAll = () => {
-    if (playlist && playlist.tracks.length > 0) {
+  const isTrackFromPlaylist = playlist && currentTrack && playlist.tracks.some(t => t.id === currentTrack.id);
+  const isPlaylistPlaying = isTrackFromPlaylist && isPlaying;
+
+  const handlePlayPause = () => {
+    if (isTrackFromPlaylist) {
+      togglePlay();
+    } else if (playlist && playlist.tracks.length > 0) {
       playTrack(playlist.tracks[0], playlist.tracks);
     }
   };
@@ -92,11 +97,15 @@ export function Playlist() {
 
       <div className="flex items-center gap-6 mb-6 py-4">
         <button
-          onClick={handlePlayAll}
+          onClick={handlePlayPause}
           disabled={playlist.tracks.length === 0}
           className="w-14 h-14 bg-[#1db954] rounded-full flex items-center justify-center hover:scale-105 hover:bg-[#1ed760] transition-all shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
         >
-          <Play size={28} className="text-black ml-1" fill="black" />
+          {isPlaylistPlaying ? (
+            <Pause size={28} className="text-black" fill="black" />
+          ) : (
+            <Play size={28} className="text-black ml-1" fill="black" />
+          )}
         </button>
         <button
           onClick={handleRename}
@@ -111,9 +120,6 @@ export function Playlist() {
           title="Delete playlist"
         >
           <Trash2 size={24} />
-        </button>
-        <button className="text-[#b3b3b3] hover:text-white transition-colors">
-          <MoreHorizontal size={28} />
         </button>
       </div>
 
