@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { Play, Heart } from 'lucide-react';
+import { Play, Heart, MoreHorizontal } from 'lucide-react';
 import { albumService } from '../services/api';
 import type { Album as AlbumType, Track } from '../types';
 import { TrackList } from '../components/TrackList';
@@ -55,7 +55,7 @@ export function Album() {
   if (loading) {
     return (
       <div className="flex items-center justify-center h-64">
-        <div className="w-8 h-8 border-4 border-spotify-green border-t-transparent rounded-full animate-spin"></div>
+        <div className="w-8 h-8 border-4 border-[#1db954] border-t-transparent rounded-full animate-spin"></div>
       </div>
     );
   }
@@ -69,39 +69,42 @@ export function Album() {
   }
 
   return (
-    <div>
-      <div className="flex items-end gap-6 mb-8">
-        <div className="w-48 h-48 bg-spotify-gray rounded shadow-xl flex items-center justify-center">
-          <span className="text-7xl">💿</span>
+    <div className="pb-8">
+      <div className="flex items-end gap-6 mb-8 pt-4">
+        <div className="w-[232px] h-[232px] bg-[#333] rounded shadow-2xl flex items-center justify-center flex-shrink-0">
+          <span className="text-8xl">💿</span>
         </div>
-        <div>
-          <p className="text-sm text-white uppercase">Album</p>
-          <h1 className="text-5xl font-bold text-white my-4">{album.title}</h1>
-          <div className="flex items-center gap-2 text-sm">
+        <div className="flex flex-col justify-end">
+          <p className="text-sm text-white font-medium mb-2">Album</p>
+          <h1 className="text-6xl font-black text-white mb-6 tracking-tight">{album.title}</h1>
+          <div className="flex items-center gap-1 text-sm">
             <Link
               to={`/artist/${album.artist_id}`}
-              className="font-semibold text-white hover:underline"
+              className="font-bold text-white hover:underline"
             >
               {album.artist?.name}
             </Link>
-            <span className="text-spotify-light-gray">•</span>
-            <span className="text-spotify-light-gray">{album.release_year}</span>
-            <span className="text-spotify-light-gray">•</span>
-            <span className="text-spotify-light-gray">{tracks.length} songs, {getTotalDuration()}</span>
+            <span className="text-white mx-1">•</span>
+            <span className="text-white">{album.release_year}</span>
+            <span className="text-white mx-1">•</span>
+            <span className="text-[#b3b3b3]">{tracks.length} songs, {getTotalDuration()}</span>
           </div>
         </div>
       </div>
 
-      <div className="flex items-center gap-4 mb-6">
+      <div className="flex items-center gap-6 mb-6 py-4">
         <button
           onClick={handlePlayAll}
           disabled={tracks.length === 0}
-          className="w-14 h-14 bg-spotify-green rounded-full flex items-center justify-center hover:scale-105 transition-transform disabled:opacity-50 disabled:cursor-not-allowed"
+          className="w-14 h-14 bg-[#1db954] rounded-full flex items-center justify-center hover:scale-105 hover:bg-[#1ed760] transition-all shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
         >
           <Play size={28} className="text-black ml-1" fill="black" />
         </button>
-        <button className="text-spotify-light-gray hover:text-white transition-colors">
-          <Heart size={32} />
+        <button className="text-[#b3b3b3] hover:text-white transition-colors hover:scale-105">
+          <Heart size={35} strokeWidth={1.5} />
+        </button>
+        <button className="text-[#b3b3b3] hover:text-white transition-colors">
+          <MoreHorizontal size={32} />
         </button>
       </div>
 

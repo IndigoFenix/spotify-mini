@@ -42,108 +42,122 @@ export function Home() {
   if (loading) {
     return (
       <div className="flex items-center justify-center h-64">
-        <div className="w-8 h-8 border-4 border-spotify-green border-t-transparent rounded-full animate-spin"></div>
+        <div className="w-8 h-8 border-4 border-[#1db954] border-t-transparent rounded-full animate-spin"></div>
       </div>
     );
   }
 
   return (
-    <div>
+    <div className="pb-8">
       <h1 className="text-3xl font-bold text-white mb-6">{getGreeting()}</h1>
 
-      <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mb-8">
+      <div className="grid grid-cols-2 lg:grid-cols-3 gap-2 mb-10">
         {albums.slice(0, 6).map((album) => (
           <Link
             key={album.id}
             to={`/album/${album.id}`}
-            className="flex items-center bg-white/10 rounded-md overflow-hidden hover:bg-white/20 transition-colors group"
+            className="flex items-center bg-white/10 hover:bg-white/20 rounded overflow-hidden transition-all group relative"
           >
-            <div className="w-20 h-20 bg-spotify-dark flex items-center justify-center flex-shrink-0">
-              <span className="text-3xl">💿</span>
+            <div className="w-20 h-20 bg-[#333] flex items-center justify-center flex-shrink-0 shadow-lg">
+              <span className="text-4xl">💿</span>
             </div>
-            <span className="px-4 font-semibold text-white truncate flex-1">
+            <span className="px-4 font-bold text-white text-sm truncate flex-1">
               {album.title}
             </span>
-            <button className="w-12 h-12 bg-spotify-green rounded-full items-center justify-center mr-4 opacity-0 group-hover:opacity-100 transition-opacity shadow-lg hidden group-hover:flex">
-              <Play size={20} className="text-black ml-1" fill="black" />
-            </button>
+            <div className="absolute right-4 opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-300">
+              <button className="w-12 h-12 bg-[#1db954] rounded-full flex items-center justify-center shadow-xl hover:scale-105 hover:bg-[#1ed760] transition-all">
+                <Play size={22} className="text-black ml-1" fill="black" />
+              </button>
+            </div>
           </Link>
         ))}
       </div>
 
-      <section className="mb-8">
-        <div className="flex items-center justify-between mb-4">
-          <h2 className="text-2xl font-bold text-white">Popular Artists</h2>
-          <Link to="/artists" className="text-sm text-spotify-light-gray hover:text-white font-semibold">
+      <section className="mb-10">
+        <div className="flex items-center justify-between mb-5">
+          <h2 className="text-2xl font-bold text-white hover:underline cursor-pointer">Popular Artists</h2>
+          <Link to="/artists" className="text-sm text-[#b3b3b3] hover:underline font-bold uppercase tracking-wider">
             Show all
           </Link>
         </div>
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6">
           {artists.map((artist) => (
             <Link
               key={artist.id}
               to={`/artist/${artist.id}`}
-              className="bg-spotify-dark p-4 rounded-lg hover:bg-spotify-gray transition-colors group"
+              className="bg-[#181818] hover:bg-[#282828] p-4 rounded-lg transition-all duration-300 group"
             >
-              <div className="w-full aspect-square bg-spotify-gray rounded-full mb-4 flex items-center justify-center relative overflow-hidden">
-                <span className="text-5xl">🎤</span>
-                <button className="absolute bottom-2 right-2 w-12 h-12 bg-spotify-green rounded-full items-center justify-center opacity-0 group-hover:opacity-100 transition-all translate-y-2 group-hover:translate-y-0 shadow-lg hidden group-hover:flex">
-                  <Play size={20} className="text-black ml-1" fill="black" />
-                </button>
+              <div className="relative mb-4">
+                <div className="w-full aspect-square bg-[#333] rounded-full flex items-center justify-center shadow-xl">
+                  <span className="text-5xl">🎤</span>
+                </div>
+                <div className="absolute bottom-2 right-2 opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-300">
+                  <button className="w-12 h-12 bg-[#1db954] rounded-full flex items-center justify-center shadow-xl hover:scale-105 hover:bg-[#1ed760] transition-all">
+                    <Play size={22} className="text-black ml-1" fill="black" />
+                  </button>
+                </div>
               </div>
-              <p className="font-semibold text-white truncate">{artist.name}</p>
-              <p className="text-sm text-spotify-light-gray">Artist</p>
+              <p className="font-bold text-white truncate mb-1">{artist.name}</p>
+              <p className="text-sm text-[#b3b3b3]">Artist</p>
             </Link>
           ))}
         </div>
       </section>
 
-      <section className="mb-8">
-        <div className="flex items-center justify-between mb-4">
-          <h2 className="text-2xl font-bold text-white">Popular Tracks</h2>
+      <section className="mb-10">
+        <div className="flex items-center justify-between mb-5">
+          <h2 className="text-2xl font-bold text-white hover:underline cursor-pointer">Popular Tracks</h2>
         </div>
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6">
           {tracks.slice(0, 5).map((track) => (
             <div
               key={track.id}
               onClick={() => playTrack(track, tracks)}
-              className="bg-spotify-dark p-4 rounded-lg hover:bg-spotify-gray transition-colors cursor-pointer group"
+              className="bg-[#181818] hover:bg-[#282828] p-4 rounded-lg transition-all duration-300 cursor-pointer group"
             >
-              <div className="w-full aspect-square bg-spotify-gray rounded-md mb-4 flex items-center justify-center relative">
-                <span className="text-5xl">🎵</span>
-                <button className="absolute bottom-2 right-2 w-12 h-12 bg-spotify-green rounded-full items-center justify-center opacity-0 group-hover:opacity-100 transition-all translate-y-2 group-hover:translate-y-0 shadow-lg hidden group-hover:flex">
-                  <Play size={20} className="text-black ml-1" fill="black" />
-                </button>
+              <div className="relative mb-4">
+                <div className="w-full aspect-square bg-[#333] rounded-md flex items-center justify-center shadow-lg">
+                  <span className="text-5xl">🎵</span>
+                </div>
+                <div className="absolute bottom-2 right-2 opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-300">
+                  <button className="w-12 h-12 bg-[#1db954] rounded-full flex items-center justify-center shadow-xl hover:scale-105 hover:bg-[#1ed760] transition-all">
+                    <Play size={22} className="text-black ml-1" fill="black" />
+                  </button>
+                </div>
               </div>
-              <p className="font-semibold text-white truncate">{track.title}</p>
-              <p className="text-sm text-spotify-light-gray truncate">{track.artist?.name}</p>
+              <p className="font-bold text-white truncate mb-1">{track.title}</p>
+              <p className="text-sm text-[#b3b3b3] truncate">{track.artist?.name}</p>
             </div>
           ))}
         </div>
       </section>
 
       <section>
-        <div className="flex items-center justify-between mb-4">
-          <h2 className="text-2xl font-bold text-white">Albums</h2>
-          <Link to="/albums" className="text-sm text-spotify-light-gray hover:text-white font-semibold">
+        <div className="flex items-center justify-between mb-5">
+          <h2 className="text-2xl font-bold text-white hover:underline cursor-pointer">Albums</h2>
+          <Link to="/albums" className="text-sm text-[#b3b3b3] hover:underline font-bold uppercase tracking-wider">
             Show all
           </Link>
         </div>
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6">
           {albums.slice(0, 5).map((album) => (
             <Link
               key={album.id}
               to={`/album/${album.id}`}
-              className="bg-spotify-dark p-4 rounded-lg hover:bg-spotify-gray transition-colors group"
+              className="bg-[#181818] hover:bg-[#282828] p-4 rounded-lg transition-all duration-300 group"
             >
-              <div className="w-full aspect-square bg-spotify-gray rounded-md mb-4 flex items-center justify-center relative">
-                <span className="text-5xl">💿</span>
-                <button className="absolute bottom-2 right-2 w-12 h-12 bg-spotify-green rounded-full items-center justify-center opacity-0 group-hover:opacity-100 transition-all translate-y-2 group-hover:translate-y-0 shadow-lg hidden group-hover:flex">
-                  <Play size={20} className="text-black ml-1" fill="black" />
-                </button>
+              <div className="relative mb-4">
+                <div className="w-full aspect-square bg-[#333] rounded-md flex items-center justify-center shadow-lg">
+                  <span className="text-5xl">💿</span>
+                </div>
+                <div className="absolute bottom-2 right-2 opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-300">
+                  <button className="w-12 h-12 bg-[#1db954] rounded-full flex items-center justify-center shadow-xl hover:scale-105 hover:bg-[#1ed760] transition-all">
+                    <Play size={22} className="text-black ml-1" fill="black" />
+                  </button>
+                </div>
               </div>
-              <p className="font-semibold text-white truncate">{album.title}</p>
-              <p className="text-sm text-spotify-light-gray truncate">
+              <p className="font-bold text-white truncate mb-1">{album.title}</p>
+              <p className="text-sm text-[#b3b3b3] truncate">
                 {album.release_year} • {album.artist?.name}
               </p>
             </Link>

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { Play } from 'lucide-react';
+import { Play, MoreHorizontal } from 'lucide-react';
 import { artistService } from '../services/api';
 import type { Artist as ArtistType, Track, Album } from '../types';
 import { TrackList } from '../components/TrackList';
@@ -51,7 +51,7 @@ export function Artist() {
   if (loading) {
     return (
       <div className="flex items-center justify-center h-64">
-        <div className="w-8 h-8 border-4 border-spotify-green border-t-transparent rounded-full animate-spin"></div>
+        <div className="w-8 h-8 border-4 border-[#1db954] border-t-transparent rounded-full animate-spin"></div>
       </div>
     );
   }
@@ -65,40 +65,40 @@ export function Artist() {
   }
 
   return (
-    <div>
-      <div className="relative h-80 -mx-8 -mt-16 mb-8">
-        <div className="absolute inset-0 bg-gradient-to-b from-spotify-gray to-transparent"></div>
-        <div className="absolute bottom-0 left-8 flex items-end gap-6">
-          <div className="w-48 h-48 bg-spotify-gray rounded-full shadow-xl flex items-center justify-center">
-            <span className="text-7xl">🎤</span>
-          </div>
-          <div>
-            <p className="text-sm text-white">Artist</p>
-            <h1 className="text-6xl font-bold text-white my-4">{artist.name}</h1>
-            <p className="text-spotify-light-gray">
-              {artist.monthly_listeners?.toLocaleString()} monthly listeners
-            </p>
-          </div>
+    <div className="pb-8">
+      <div className="flex items-end gap-6 mb-6 pt-12">
+        <div className="w-[232px] h-[232px] bg-[#333] rounded-full shadow-2xl flex items-center justify-center flex-shrink-0">
+          <span className="text-8xl">🎤</span>
+        </div>
+        <div className="flex flex-col justify-end pb-2">
+          <p className="text-sm text-white font-medium mb-2">Artist</p>
+          <h1 className="text-7xl font-black text-white mb-6 tracking-tight">{artist.name}</h1>
+          <p className="text-white text-sm">
+            {artist.monthly_listeners?.toLocaleString()} monthly listeners
+          </p>
         </div>
       </div>
 
-      <div className="flex items-center gap-4 mb-8">
+      <div className="flex items-center gap-6 mb-6 py-4">
         <button
           onClick={handlePlayAll}
           disabled={tracks.length === 0}
-          className="w-14 h-14 bg-spotify-green rounded-full flex items-center justify-center hover:scale-105 transition-transform disabled:opacity-50 disabled:cursor-not-allowed"
+          className="w-14 h-14 bg-[#1db954] rounded-full flex items-center justify-center hover:scale-105 hover:bg-[#1ed760] transition-all shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
         >
           <Play size={28} className="text-black ml-1" fill="black" />
+        </button>
+        <button className="text-[#b3b3b3] hover:text-white transition-colors">
+          <MoreHorizontal size={32} />
         </button>
       </div>
 
       {artist.bio && (
-        <div className="mb-8">
-          <p className="text-spotify-light-gray">{artist.bio}</p>
+        <div className="mb-8 max-w-2xl">
+          <p className="text-[#b3b3b3] leading-relaxed">{artist.bio}</p>
         </div>
       )}
 
-      <section className="mb-8">
+      <section className="mb-10">
         <h2 className="text-2xl font-bold text-white mb-4">Popular</h2>
         <TrackList
           tracks={tracks.slice(0, 5)}
@@ -110,22 +110,26 @@ export function Artist() {
 
       {albums.length > 0 && (
         <section>
-          <h2 className="text-2xl font-bold text-white mb-4">Discography</h2>
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
+          <h2 className="text-2xl font-bold text-white mb-5">Discography</h2>
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6">
             {albums.map((album) => (
               <Link
                 key={album.id}
                 to={`/album/${album.id}`}
-                className="bg-spotify-dark p-4 rounded-lg hover:bg-spotify-gray transition-colors group"
+                className="bg-[#181818] hover:bg-[#282828] p-4 rounded-lg transition-all duration-300 group"
               >
-                <div className="w-full aspect-square bg-spotify-gray rounded-md mb-4 flex items-center justify-center relative">
-                  <span className="text-5xl">💿</span>
-                  <button className="absolute bottom-2 right-2 w-12 h-12 bg-spotify-green rounded-full items-center justify-center opacity-0 group-hover:opacity-100 transition-all translate-y-2 group-hover:translate-y-0 shadow-lg hidden group-hover:flex">
-                    <Play size={20} className="text-black ml-1" fill="black" />
-                  </button>
+                <div className="relative mb-4">
+                  <div className="w-full aspect-square bg-[#333] rounded-md flex items-center justify-center shadow-lg">
+                    <span className="text-5xl">💿</span>
+                  </div>
+                  <div className="absolute bottom-2 right-2 opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-300">
+                    <button className="w-12 h-12 bg-[#1db954] rounded-full flex items-center justify-center shadow-xl hover:scale-105 hover:bg-[#1ed760] transition-all">
+                      <Play size={22} className="text-black ml-1" fill="black" />
+                    </button>
+                  </div>
                 </div>
-                <p className="font-semibold text-white truncate">{album.title}</p>
-                <p className="text-sm text-spotify-light-gray">{album.release_year}</p>
+                <p className="font-bold text-white truncate mb-1">{album.title}</p>
+                <p className="text-sm text-[#b3b3b3]">{album.release_year}</p>
               </Link>
             ))}
           </div>
