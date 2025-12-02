@@ -2,7 +2,7 @@ import { Play, Pause, SkipBack, SkipForward, Volume2, VolumeX, Heart } from 'luc
 import { usePlayer } from '../context/PlayerContext';
 import { useAuth } from '../context/AuthContext';
 import { likeService } from '../services/api';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
 function formatTime(seconds: number): string {
   if (isNaN(seconds)) return '0:00';
@@ -28,6 +28,10 @@ export function Player() {
   const [isLiked, setIsLiked] = useState(currentTrack?.is_liked || false);
   const [isMuted, setIsMuted] = useState(false);
   const [prevVolume, setPrevVolume] = useState(volume);
+
+  useEffect(() => {
+    setIsLiked(currentTrack?.is_liked || false);
+  }, [currentTrack?.id, currentTrack?.is_liked]);
 
   const handleLike = async () => {
     if (!currentTrack || !isAuthenticated) return;
