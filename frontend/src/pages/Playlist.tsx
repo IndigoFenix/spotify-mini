@@ -50,6 +50,14 @@ export function Playlist() {
     });
   };
 
+  const handleTrackRemove = (trackId: number) => {
+    if (!playlist) return;
+    setPlaylist({
+      ...playlist,
+      tracks: playlist.tracks.filter((t) => t.id !== trackId),
+    });
+  };
+
   const isTrackFromPlaylist = playlist && currentTrack && playlist.tracks.some(t => t.id === currentTrack.id);
   const isPlaylistPlaying = isTrackFromPlaylist && isPlaying;
 
@@ -137,6 +145,8 @@ export function Playlist() {
         <TrackList
           tracks={playlist.tracks}
           onTrackUpdate={handleTrackUpdate}
+          playlistId={playlist.id}
+          onTrackRemove={handleTrackRemove}
         />
       )}
     </div>

@@ -1,4 +1,4 @@
-import { Play, Heart, MoreHorizontal, Plus, Clock } from 'lucide-react';
+import { Play, Heart, MoreHorizontal, Plus, Clock, Minus } from 'lucide-react';
 import type { Track, Playlist } from '../types';
 import { usePlayer } from '../context/PlayerContext';
 import { useAuth } from '../context/AuthContext';
@@ -11,6 +11,8 @@ interface TrackListProps {
   showAlbum?: boolean;
   showIndex?: boolean;
   onTrackUpdate?: (track: Track) => void;
+  playlistId?: number;
+  onTrackRemove?: (trackId: number) => void;
 }
 
 function formatDuration(seconds: number): string {
@@ -19,7 +21,7 @@ function formatDuration(seconds: number): string {
   return `${mins}:${secs.toString().padStart(2, '0')}`;
 }
 
-export function TrackList({ tracks, showAlbum = true, showIndex = true, onTrackUpdate }: TrackListProps) {
+export function TrackList({ tracks, showAlbum = true, showIndex = true, onTrackUpdate, playlistId, onTrackRemove }: TrackListProps) {
   const { playTrack, currentTrack, isPlaying } = usePlayer();
   const { isAuthenticated } = useAuth();
   const [playlists, setPlaylists] = useState<Playlist[]>([]);
@@ -47,13 +49,25 @@ export function TrackList({ tracks, showAlbum = true, showIndex = true, onTrackU
     }
   };
 
-  const handleAddToPlaylist = async (track: Track, playlistId: number, e: React.MouseEvent) => {
+  const handleAddToPlaylist = async (track: Track, targetPlaylistId: number, e: React.MouseEvent) => {
     e.stopPropagation();
     try {
-      await playlistService.addTrack(playlistId, track.id);
+      await playlistService.addTrack(targetPlaylistId, track.id);
       setShowMenu(null);
     } catch (error) {
       console.error('Error adding to playlist:', error);
+    }
+  };
+
+  const handleRemoveFromPlaylist = async (track: Track, e: React.MouseEvent) => {
+    e.stopPropagation();
+    if (!playlistId) return;
+    try {
+      await playlistService.removeTrack(playlistId, track.id);
+      onTrackRemove?.(track.id);
+      setShowMenu(null);
+    } catch (error) {
+      console.error('Error removing from playlist:', error);
     }
   };
 
@@ -154,6 +168,15 @@ export function TrackList({ tracks, showAlbum = true, showIndex = true, onTrackU
                   </button>
                   {showMenu === track.id && (
                     <div className="absolute right-0 top-6 bg-[#282828] rounded shadow-2xl z-50 py-1 min-w-[220px]">
+                      {playlistId && (
+                        <button
+                          onClick={(e) => handleRemoveFromPlaylist(track, e)}
+                          className="w-full px-3 py-2 text-left text-sm text-[#b3b3b3] hover:text-white hover:bg-[#3e3e3e] flex items-center gap-3 transition-colors border-b border-[#3e3e3e]"
+                        >
+                          <Minus size={16} />
+                          Remove from this playlist
+                        </button>
+                      )}
                       <p className="px-3 py-2 text-xs text-[#b3b3b3] font-medium">Add to playlist</p>
                       {playlists.map((playlist) => (
                         <button
