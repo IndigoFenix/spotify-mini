@@ -106,68 +106,60 @@ This project is a Spotify-inspired music streaming platform that allows users to
 - `POST /api/likes/{track_id}` - Like track
 - `DELETE /api/likes/{track_id}` - Unlike track
 
-## Docker Migration
+## Docker Deployment
 
-To migrate this project to Docker:
+This project includes complete Docker configuration files for easy deployment.
 
-1. Create `Dockerfile` for backend:
-```dockerfile
-FROM python:3.11-slim
-WORKDIR /app
-COPY requirements.txt .
-RUN pip install -r requirements.txt
-COPY backend/ ./backend/
-COPY run.py .
-COPY assets/ ./assets/
-CMD ["python", "run.py"]
+### Docker Files Included
+
+- `Dockerfile` - Backend container (Python/FastAPI)
+- `frontend/Dockerfile` - Frontend container (Node.js build + Nginx)
+- `frontend/nginx.conf` - Nginx configuration with API proxy
+- `docker-compose.yml` - Full stack orchestration
+- `requirements.txt` - Python dependencies
+- `.dockerignore` - Exclude unnecessary files from builds
+
+### Quick Start with Docker
+
+1. Clone the repository and navigate to the project directory
+
+2. Create a `.env` file with your secrets:
+```bash
+DB_PASSWORD=your-secure-password
+SESSION_SECRET=your-jwt-secret-key
 ```
 
-2. Create `Dockerfile` for frontend:
-```dockerfile
-FROM node:20-alpine AS builder
-WORKDIR /app
-COPY frontend/package*.json ./
-RUN npm install
-COPY frontend/ .
-RUN npm run build
-
-FROM nginx:alpine
-COPY --from=builder /app/dist /usr/share/nginx/html
+3. Build and run:
+```bash
+docker-compose up --build
 ```
 
-3. Create `docker-compose.yml`:
-```yaml
-version: '3.8'
-services:
-  db:
-    image: postgres:15
-    environment:
-      POSTGRES_DB: spotify_clone
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: password
-    volumes:
-      - pgdata:/var/lib/postgresql/data
+4. Access the app:
+   - Frontend: http://localhost
+   - Backend API: http://localhost:8000
 
-  backend:
-    build: .
-    ports:
-      - "8000:8000"
-    environment:
-      DATABASE_URL: postgresql://postgres:password@db:5432/spotify_clone
-    depends_on:
-      - db
+### Individual Container Commands
 
-  frontend:
-    build:
-      context: ./frontend
-    ports:
-      - "80:80"
-    depends_on:
-      - backend
-
-volumes:
-  pgdata:
+Build and run backend only:
+```bash
+docker build -t spotify-backend .
+docker run -p 8000:8000 -e DATABASE_URL="postgresql://..." spotify-backend
 ```
+
+Build and run frontend only:
+```bash
+cd frontend
+docker build -t spotify-frontend .
+docker run -p 80:80 spotify-frontend
+```
+
+### Production Considerations
+
+- Change default passwords in `.env`
+- Use proper SSL/TLS certificates
+- Consider using Docker Swarm or Kubernetes for scaling
+- Set up proper logging and monitoring
+- Use a reverse proxy like Traefik for SSL termination
 
 ## Environment Variables
 
