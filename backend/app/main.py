@@ -1,8 +1,9 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse, StreamingResponse
 import os
+import re
 
 from .core.database import engine, Base
 from .routes import auth, tracks, artists, albums, playlists, likes
@@ -30,20 +31,33 @@ app.include_router(albums.router, prefix="/api")
 app.include_router(playlists.router, prefix="/api")
 app.include_router(likes.router, prefix="/api")
 
-AUDIO_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(__file__))), "assets", "audio")
+AUDIO_DIR = os.path.realpath(os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(__file__))), "assets", "audio"))
+
+def validate_audio_filename(filename: str) -> str:
+    if not re.match(r'^[\w\-\.]+\.(mp3|wav|ogg|m4a)$', filename, re.IGNORECASE):
+        raise HTTPException(status_code=400, detail="Invalid filename format")
+    
+    if '..' in filename or '/' in filename or '\\' in filename:
+        raise HTTPException(status_code=400, detail="Invalid filename")
+    
+    file_path = os.path.realpath(os.path.join(AUDIO_DIR, filename))
+    
+    if not file_path.startswith(AUDIO_DIR):
+        raise HTTPException(status_code=400, detail="Invalid file path")
+    
+    if not os.path.exists(file_path):
+        raise HTTPException(status_code=404, detail="Audio file not found")
+    
+    return file_path
 
 @app.get("/api/audio/{filename}")
 async def get_audio(filename: str):
-    file_path = os.path.join(AUDIO_DIR, filename)
-    if not os.path.exists(file_path):
-        return {"error": "File not found"}
+    file_path = validate_audio_filename(filename)
     return FileResponse(file_path, media_type="audio/mpeg")
 
 @app.get("/api/audio/stream/{filename}")
 async def stream_audio(filename: str):
-    file_path = os.path.join(AUDIO_DIR, filename)
-    if not os.path.exists(file_path):
-        return {"error": "File not found"}
+    file_path = validate_audio_filename(filename)
     
     def iterfile():
         with open(file_path, "rb") as f:
