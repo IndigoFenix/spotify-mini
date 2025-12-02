@@ -1,0 +1,57 @@
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse, StreamingResponse
+import os
+
+from .core.database import engine, Base
+from .routes import auth, tracks, artists, albums, playlists, likes
+
+Base.metadata.create_all(bind=engine)
+
+app = FastAPI(
+    title="Spotify Clone API",
+    description="A music streaming API similar to Spotify",
+    version="1.0.0"
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+app.include_router(auth.router, prefix="/api")
+app.include_router(tracks.router, prefix="/api")
+app.include_router(artists.router, prefix="/api")
+app.include_router(albums.router, prefix="/api")
+app.include_router(playlists.router, prefix="/api")
+app.include_router(likes.router, prefix="/api")
+
+AUDIO_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(__file__))), "assets", "audio")
+
+@app.get("/api/audio/{filename}")
+async def get_audio(filename: str):
+    file_path = os.path.join(AUDIO_DIR, filename)
+    if not os.path.exists(file_path):
+        return {"error": "File not found"}
+    return FileResponse(file_path, media_type="audio/mpeg")
+
+@app.get("/api/audio/stream/{filename}")
+async def stream_audio(filename: str):
+    file_path = os.path.join(AUDIO_DIR, filename)
+    if not os.path.exists(file_path):
+        return {"error": "File not found"}
+    
+    def iterfile():
+        with open(file_path, "rb") as f:
+            while chunk := f.read(1024 * 64):
+                yield chunk
+    
+    return StreamingResponse(iterfile(), media_type="audio/mpeg")
+
+@app.get("/api/health")
+def health_check():
+    return {"status": "healthy"}

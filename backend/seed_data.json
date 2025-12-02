@@ -1,0 +1,252 @@
+{
+  "artists": [
+    {
+      "id": 1,
+      "name": "Midnight Echo",
+      "bio": "An indie electronic duo known for atmospheric soundscapes and dreamy vocals.",
+      "image_url": "/api/placeholder/artist1.jpg",
+      "monthly_listeners": 125000
+    },
+    {
+      "id": 2,
+      "name": "Solar Flare",
+      "bio": "High-energy rock band from Austin, Texas with a blend of classic and modern sounds.",
+      "image_url": "/api/placeholder/artist2.jpg",
+      "monthly_listeners": 89000
+    },
+    {
+      "id": 3,
+      "name": "Luna Rose",
+      "bio": "Singer-songwriter with folk and indie pop influences, known for intimate lyrics.",
+      "image_url": "/api/placeholder/artist3.jpg",
+      "monthly_listeners": 156000
+    },
+    {
+      "id": 4,
+      "name": "Neon Dreams",
+      "bio": "Synthwave producer creating retro-futuristic beats and nostalgic melodies.",
+      "image_url": "/api/placeholder/artist4.jpg",
+      "monthly_listeners": 234000
+    },
+    {
+      "id": 5,
+      "name": "The Wanderers",
+      "bio": "Alternative rock group exploring themes of adventure and self-discovery.",
+      "image_url": "/api/placeholder/artist5.jpg",
+      "monthly_listeners": 178000
+    }
+  ],
+  "albums": [
+    {
+      "id": 1,
+      "title": "Nocturnal Waves",
+      "artist_id": 1,
+      "release_year": 2023,
+      "cover_url": "/api/placeholder/album1.jpg"
+    },
+    {
+      "id": 2,
+      "title": "Burning Horizon",
+      "artist_id": 2,
+      "release_year": 2022,
+      "cover_url": "/api/placeholder/album2.jpg"
+    },
+    {
+      "id": 3,
+      "title": "Whispered Secrets",
+      "artist_id": 3,
+      "release_year": 2023,
+      "cover_url": "/api/placeholder/album3.jpg"
+    },
+    {
+      "id": 4,
+      "title": "Digital Sunset",
+      "artist_id": 4,
+      "release_year": 2024,
+      "cover_url": "/api/placeholder/album4.jpg"
+    },
+    {
+      "id": 5,
+      "title": "Roads Unknown",
+      "artist_id": 5,
+      "release_year": 2023,
+      "cover_url": "/api/placeholder/album5.jpg"
+    },
+    {
+      "id": 6,
+      "title": "Electric Dreams",
+      "artist_id": 1,
+      "release_year": 2022,
+      "cover_url": "/api/placeholder/album6.jpg"
+    },
+    {
+      "id": 7,
+      "title": "Stardust",
+      "artist_id": 4,
+      "release_year": 2023,
+      "cover_url": "/api/placeholder/album7.jpg"
+    }
+  ],
+  "tracks": [
+    {
+      "id": 1,
+      "title": "Midnight City Lights",
+      "artist_id": 1,
+      "album_id": 1,
+      "duration_seconds": 234,
+      "audio_url": "/api/audio/track1.mp3"
+    },
+    {
+      "id": 2,
+      "title": "Ocean Breeze",
+      "artist_id": 1,
+      "album_id": 1,
+      "duration_seconds": 198,
+      "audio_url": "/api/audio/track2.mp3"
+    },
+    {
+      "id": 3,
+      "title": "Starlit Dreams",
+      "artist_id": 1,
+      "album_id": 1,
+      "duration_seconds": 267,
+      "audio_url": "/api/audio/track3.mp3"
+    },
+    {
+      "id": 4,
+      "title": "Fire in the Sky",
+      "artist_id": 2,
+      "album_id": 2,
+      "duration_seconds": 245,
+      "audio_url": "/api/audio/track4.mp3"
+    },
+    {
+      "id": 5,
+      "title": "Rock Revolution",
+      "artist_id": 2,
+      "album_id": 2,
+      "duration_seconds": 312,
+      "audio_url": "/api/audio/track5.mp3"
+    },
+    {
+      "id": 6,
+      "title": "Thunder Road",
+      "artist_id": 2,
+      "album_id": 2,
+      "duration_seconds": 276,
+      "audio_url": "/api/audio/track1.mp3"
+    },
+    {
+      "id": 7,
+      "title": "Gentle Rain",
+      "artist_id": 3,
+      "album_id": 3,
+      "duration_seconds": 189,
+      "audio_url": "/api/audio/track2.mp3"
+    },
+    {
+      "id": 8,
+      "title": "Autumn Leaves",
+      "artist_id": 3,
+      "album_id": 3,
+      "duration_seconds": 213,
+      "audio_url": "/api/audio/track3.mp3"
+    },
+    {
+      "id": 9,
+      "title": "Morning Light",
+      "artist_id": 3,
+      "album_id": 3,
+      "duration_seconds": 245,
+      "audio_url": "/api/audio/track4.mp3"
+    },
+    {
+      "id": 10,
+      "title": "Neon Nights",
+      "artist_id": 4,
+      "album_id": 4,
+      "duration_seconds": 289,
+      "audio_url": "/api/audio/track5.mp3"
+    },
+    {
+      "id": 11,
+      "title": "Retrowave",
+      "artist_id": 4,
+      "album_id": 4,
+      "duration_seconds": 267,
+      "audio_url": "/api/audio/track1.mp3"
+    },
+    {
+      "id": 12,
+      "title": "Cyber City",
+      "artist_id": 4,
+      "album_id": 4,
+      "duration_seconds": 298,
+      "audio_url": "/api/audio/track2.mp3"
+    },
+    {
+      "id": 13,
+      "title": "Lost Highway",
+      "artist_id": 5,
+      "album_id": 5,
+      "duration_seconds": 256,
+      "audio_url": "/api/audio/track3.mp3"
+    },
+    {
+      "id": 14,
+      "title": "Desert Wind",
+      "artist_id": 5,
+      "album_id": 5,
+      "duration_seconds": 234,
+      "audio_url": "/api/audio/track4.mp3"
+    },
+    {
+      "id": 15,
+      "title": "Mountain High",
+      "artist_id": 5,
+      "album_id": 5,
+      "duration_seconds": 278,
+      "audio_url": "/api/audio/track5.mp3"
+    },
+    {
+      "id": 16,
+      "title": "Electric Dreams",
+      "artist_id": 1,
+      "album_id": 6,
+      "duration_seconds": 312,
+      "audio_url": "/api/audio/track1.mp3"
+    },
+    {
+      "id": 17,
+      "title": "Pulse",
+      "artist_id": 1,
+      "album_id": 6,
+      "duration_seconds": 245,
+      "audio_url": "/api/audio/track2.mp3"
+    },
+    {
+      "id": 18,
+      "title": "Cosmic Journey",
+      "artist_id": 4,
+      "album_id": 7,
+      "duration_seconds": 334,
+      "audio_url": "/api/audio/track3.mp3"
+    },
+    {
+      "id": 19,
+      "title": "Galaxy Far Away",
+      "artist_id": 4,
+      "album_id": 7,
+      "duration_seconds": 287,
+      "audio_url": "/api/audio/track4.mp3"
+    },
+    {
+      "id": 20,
+      "title": "Stardust Memory",
+      "artist_id": 4,
+      "album_id": 7,
+      "duration_seconds": 256,
+      "audio_url": "/api/audio/track5.mp3"
+    }
+  ]
+}

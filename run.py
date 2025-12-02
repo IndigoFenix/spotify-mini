@@ -1,0 +1,15 @@
+import subprocess
+import sys
+import os
+
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from backend.seed import seed_database
+seed_database()
+
+import uvicorn
+from backend.app.main import app
+
+if __name__ == "__main__":
+    uvicorn.run(app, host="0.0.0.0", port=8000)
