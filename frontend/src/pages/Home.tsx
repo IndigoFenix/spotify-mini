@@ -5,6 +5,8 @@ import { trackService, artistService, albumService } from '../services/api';
 import type { Track, Artist, Album } from '../types';
 import { usePlayer } from '../context/PlayerContext';
 
+const API_BASE = import.meta.env.VITE_API_URL || '';
+
 export function Home() {
   const [tracks, setTracks] = useState<Track[]>([]);
   const [artists, setArtists] = useState<Artist[]>([]);
@@ -58,8 +60,18 @@ export function Home() {
             to={`/album/${album.id}`}
             className="flex items-center bg-white/10 hover:bg-white/20 rounded overflow-hidden transition-all group relative"
           >
-            <div className="w-20 h-20 bg-[#333] flex items-center justify-center flex-shrink-0 shadow-lg">
-              <span className="text-4xl">💿</span>
+            <div className="w-20 h-20 bg-[#333] flex-shrink-0 shadow-lg">
+              {album.cover_url ? (
+                <img 
+                  src={`${API_BASE}${album.cover_url}`} 
+                  alt={album.title}
+                  className="w-full h-full object-cover"
+                />
+              ) : (
+                <div className="w-full h-full flex items-center justify-center">
+                  <span className="text-4xl">💿</span>
+                </div>
+              )}
             </div>
             <span className="px-4 font-bold text-white text-sm truncate flex-1">
               {album.title}
@@ -88,8 +100,18 @@ export function Home() {
               className="bg-[#181818] hover:bg-[#282828] p-4 rounded-lg transition-all duration-300 group"
             >
               <div className="relative mb-4">
-                <div className="w-full aspect-square bg-[#333] rounded-full flex items-center justify-center shadow-xl">
-                  <span className="text-5xl">🎤</span>
+                <div className="w-full aspect-square bg-[#333] rounded-full overflow-hidden shadow-xl">
+                  {artist.image_url ? (
+                    <img 
+                      src={`${API_BASE}${artist.image_url}`} 
+                      alt={artist.name}
+                      className="w-full h-full object-cover"
+                    />
+                  ) : (
+                    <div className="w-full h-full flex items-center justify-center">
+                      <span className="text-5xl">🎤</span>
+                    </div>
+                  )}
                 </div>
                 <div className="absolute bottom-2 right-2 opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-300">
                   <button className="w-12 h-12 bg-[#1db954] rounded-full flex items-center justify-center shadow-xl hover:scale-105 hover:bg-[#1ed760] transition-all">
@@ -116,8 +138,18 @@ export function Home() {
               className="bg-[#181818] hover:bg-[#282828] p-4 rounded-lg transition-all duration-300 cursor-pointer group"
             >
               <div className="relative mb-4">
-                <div className="w-full aspect-square bg-[#333] rounded-md flex items-center justify-center shadow-lg">
-                  <span className="text-5xl">🎵</span>
+                <div className="w-full aspect-square bg-[#333] rounded-md overflow-hidden shadow-lg">
+                  {track.album?.cover_url ? (
+                    <img 
+                      src={`${API_BASE}${track.album.cover_url}`} 
+                      alt={track.title}
+                      className="w-full h-full object-cover"
+                    />
+                  ) : (
+                    <div className="w-full h-full flex items-center justify-center">
+                      <span className="text-5xl">🎵</span>
+                    </div>
+                  )}
                 </div>
                 <div className="absolute bottom-2 right-2 opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-300">
                   <button className="w-12 h-12 bg-[#1db954] rounded-full flex items-center justify-center shadow-xl hover:scale-105 hover:bg-[#1ed760] transition-all">
@@ -147,8 +179,18 @@ export function Home() {
               className="bg-[#181818] hover:bg-[#282828] p-4 rounded-lg transition-all duration-300 group"
             >
               <div className="relative mb-4">
-                <div className="w-full aspect-square bg-[#333] rounded-md flex items-center justify-center shadow-lg">
-                  <span className="text-5xl">💿</span>
+                <div className="w-full aspect-square bg-[#333] rounded-md overflow-hidden shadow-lg">
+                  {album.cover_url ? (
+                    <img 
+                      src={`${API_BASE}${album.cover_url}`} 
+                      alt={album.title}
+                      className="w-full h-full object-cover"
+                    />
+                  ) : (
+                    <div className="w-full h-full flex items-center justify-center">
+                      <span className="text-5xl">💿</span>
+                    </div>
+                  )}
                 </div>
                 <div className="absolute bottom-2 right-2 opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-300">
                   <button className="w-12 h-12 bg-[#1db954] rounded-full flex items-center justify-center shadow-xl hover:scale-105 hover:bg-[#1ed760] transition-all">

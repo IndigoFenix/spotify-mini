@@ -4,6 +4,8 @@ import { useAuth } from '../context/AuthContext';
 import { likeService } from '../services/api';
 import { useState, useEffect } from 'react';
 
+const API_BASE = import.meta.env.VITE_API_URL || '';
+
 function formatTime(seconds: number): string {
   if (isNaN(seconds)) return '0:00';
   const mins = Math.floor(seconds / 60);
@@ -72,8 +74,18 @@ export function Player() {
   return (
     <footer className="h-[90px] bg-black border-t border-[#282828] px-4 grid grid-cols-3 items-center">
       <div className="flex items-center gap-4">
-        <div className="w-14 h-14 bg-[#282828] rounded flex items-center justify-center flex-shrink-0">
-          <span className="text-2xl">🎵</span>
+        <div className="w-14 h-14 bg-[#282828] rounded flex-shrink-0 overflow-hidden">
+          {currentTrack.album?.cover_url ? (
+            <img 
+              src={`${API_BASE}${currentTrack.album.cover_url}`} 
+              alt={currentTrack.title}
+              className="w-full h-full object-cover"
+            />
+          ) : (
+            <div className="w-full h-full flex items-center justify-center">
+              <span className="text-2xl">🎵</span>
+            </div>
+          )}
         </div>
         <div className="min-w-0">
           <p className="text-white text-sm font-medium truncate hover:underline cursor-pointer">

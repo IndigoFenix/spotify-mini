@@ -4,35 +4,35 @@
       "id": 1,
       "name": "Midnight Echo",
       "bio": "An indie electronic duo known for atmospheric soundscapes and dreamy vocals.",
-      "image_url": "/api/placeholder/artist1.jpg",
+      "image_url": "/api/images/artists/midnight_echo_artist_portrait.png",
       "monthly_listeners": 125000
     },
     {
       "id": 2,
       "name": "Solar Flare",
       "bio": "High-energy rock band from Austin, Texas with a blend of classic and modern sounds.",
-      "image_url": "/api/placeholder/artist2.jpg",
+      "image_url": "/api/images/artists/solar_flare_artist_portrait.png",
       "monthly_listeners": 89000
     },
     {
       "id": 3,
       "name": "Luna Rose",
       "bio": "Singer-songwriter with folk and indie pop influences, known for intimate lyrics.",
-      "image_url": "/api/placeholder/artist3.jpg",
+      "image_url": "/api/images/artists/luna_rose_artist_portrait.png",
       "monthly_listeners": 156000
     },
     {
       "id": 4,
       "name": "Neon Dreams",
       "bio": "Synthwave producer creating retro-futuristic beats and nostalgic melodies.",
-      "image_url": "/api/placeholder/artist4.jpg",
+      "image_url": "/api/images/artists/neon_dreams_artist_portrait.png",
       "monthly_listeners": 234000
     },
     {
       "id": 5,
       "name": "The Wanderers",
       "bio": "Alternative rock group exploring themes of adventure and self-discovery.",
-      "image_url": "/api/placeholder/artist5.jpg",
+      "image_url": "/api/images/artists/the_wanderers_artist_portrait.png",
       "monthly_listeners": 178000
     }
   ],
@@ -42,49 +42,49 @@
       "title": "Nocturnal Waves",
       "artist_id": 1,
       "release_year": 2023,
-      "cover_url": "/api/placeholder/album1.jpg"
+      "cover_url": "/api/images/albums/nocturnal_waves_album_cover.png"
     },
     {
       "id": 2,
       "title": "Burning Horizon",
       "artist_id": 2,
       "release_year": 2022,
-      "cover_url": "/api/placeholder/album2.jpg"
+      "cover_url": "/api/images/albums/burning_horizon_album_cover.png"
     },
     {
       "id": 3,
       "title": "Whispered Secrets",
       "artist_id": 3,
       "release_year": 2023,
-      "cover_url": "/api/placeholder/album3.jpg"
+      "cover_url": "/api/images/albums/whispered_secrets_album_cover.png"
     },
     {
       "id": 4,
       "title": "Digital Sunset",
       "artist_id": 4,
       "release_year": 2024,
-      "cover_url": "/api/placeholder/album4.jpg"
+      "cover_url": "/api/images/albums/digital_sunset_album_cover.png"
     },
     {
       "id": 5,
       "title": "Roads Unknown",
       "artist_id": 5,
       "release_year": 2023,
-      "cover_url": "/api/placeholder/album5.jpg"
+      "cover_url": "/api/images/albums/roads_unknown_album_cover.png"
     },
     {
       "id": 6,
       "title": "Electric Dreams",
       "artist_id": 1,
       "release_year": 2022,
-      "cover_url": "/api/placeholder/album6.jpg"
+      "cover_url": "/api/images/albums/electric_dreams_album_cover.png"
     },
     {
       "id": 7,
       "title": "Stardust",
       "artist_id": 4,
       "release_year": 2023,
-      "cover_url": "/api/placeholder/album7.jpg"
+      "cover_url": "/api/images/albums/stardust_album_cover.png"
     }
   ],
   "tracks": [

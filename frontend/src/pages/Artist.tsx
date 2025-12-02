@@ -6,6 +6,8 @@ import type { Artist as ArtistType, Track, Album } from '../types';
 import { TrackList } from '../components/TrackList';
 import { usePlayer } from '../context/PlayerContext';
 
+const API_BASE = import.meta.env.VITE_API_URL || '';
+
 export function Artist() {
   const { id } = useParams<{ id: string }>();
   const [artist, setArtist] = useState<ArtistType | null>(null);
@@ -72,8 +74,18 @@ export function Artist() {
   return (
     <div className="pb-8">
       <div className="flex items-end gap-6 mb-6 pt-12">
-        <div className="w-[232px] h-[232px] bg-[#333] rounded-full shadow-2xl flex items-center justify-center flex-shrink-0">
-          <span className="text-8xl">🎤</span>
+        <div className="w-[232px] h-[232px] bg-[#333] rounded-full shadow-2xl flex-shrink-0 overflow-hidden">
+          {artist.image_url ? (
+            <img 
+              src={`${API_BASE}${artist.image_url}`} 
+              alt={artist.name}
+              className="w-full h-full object-cover"
+            />
+          ) : (
+            <div className="w-full h-full flex items-center justify-center">
+              <span className="text-8xl">🎤</span>
+            </div>
+          )}
         </div>
         <div className="flex flex-col justify-end pb-2">
           <p className="text-sm text-white font-medium mb-2">Artist</p>
@@ -125,8 +137,18 @@ export function Artist() {
                 className="bg-[#181818] hover:bg-[#282828] p-4 rounded-lg transition-all duration-300 group"
               >
                 <div className="relative mb-4">
-                  <div className="w-full aspect-square bg-[#333] rounded-md flex items-center justify-center shadow-lg">
-                    <span className="text-5xl">💿</span>
+                  <div className="w-full aspect-square bg-[#333] rounded-md overflow-hidden shadow-lg">
+                    {album.cover_url ? (
+                      <img 
+                        src={`${API_BASE}${album.cover_url}`} 
+                        alt={album.title}
+                        className="w-full h-full object-cover"
+                      />
+                    ) : (
+                      <div className="w-full h-full flex items-center justify-center">
+                        <span className="text-5xl">💿</span>
+                      </div>
+                    )}
                   </div>
                   <div className="absolute bottom-2 right-2 opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-300">
                     <button className="w-12 h-12 bg-[#1db954] rounded-full flex items-center justify-center shadow-xl hover:scale-105 hover:bg-[#1ed760] transition-all">

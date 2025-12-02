@@ -31,7 +31,9 @@ app.include_router(albums.router, prefix="/api")
 app.include_router(playlists.router, prefix="/api")
 app.include_router(likes.router, prefix="/api")
 
-AUDIO_DIR = os.path.realpath(os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(__file__))), "assets", "audio"))
+ASSETS_DIR = os.path.realpath(os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(__file__))), "assets"))
+AUDIO_DIR = os.path.join(ASSETS_DIR, "audio")
+IMAGES_DIR = os.path.join(ASSETS_DIR, "images")
 
 def validate_audio_filename(filename: str) -> str:
     if not re.match(r'^[\w\-\.]+\.(mp3|wav|ogg|m4a)$', filename, re.IGNORECASE):
@@ -50,6 +52,26 @@ def validate_audio_filename(filename: str) -> str:
     
     return file_path
 
+def validate_image_path(category: str, filename: str) -> str:
+    if category not in ['artists', 'albums']:
+        raise HTTPException(status_code=400, detail="Invalid image category")
+    
+    if not re.match(r'^[\w\-\.]+\.(png|jpg|jpeg|webp|gif)$', filename, re.IGNORECASE):
+        raise HTTPException(status_code=400, detail="Invalid filename format")
+    
+    if '..' in filename or '/' in filename or '\\' in filename:
+        raise HTTPException(status_code=400, detail="Invalid filename")
+    
+    file_path = os.path.realpath(os.path.join(IMAGES_DIR, category, filename))
+    
+    if not file_path.startswith(IMAGES_DIR):
+        raise HTTPException(status_code=400, detail="Invalid file path")
+    
+    if not os.path.exists(file_path):
+        raise HTTPException(status_code=404, detail="Image not found")
+    
+    return file_path
+
 @app.get("/api/audio/{filename}")
 async def get_audio(filename: str):
     file_path = validate_audio_filename(filename)
@@ -65,6 +87,12 @@ async def stream_audio(filename: str):
                 yield chunk
     
     return StreamingResponse(iterfile(), media_type="audio/mpeg")
+
+@app.get("/api/images/{category}/{filename}")
+async def get_image(category: str, filename: str):
+    file_path = validate_image_path(category, filename)
+    media_type = "image/png" if filename.endswith('.png') else "image/jpeg"
+    return FileResponse(file_path, media_type=media_type)
 
 @app.get("/api/health")
 def health_check():

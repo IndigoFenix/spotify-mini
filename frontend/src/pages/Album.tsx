@@ -6,6 +6,8 @@ import type { Album as AlbumType, Track } from '../types';
 import { TrackList } from '../components/TrackList';
 import { usePlayer } from '../context/PlayerContext';
 
+const API_BASE = import.meta.env.VITE_API_URL || '';
+
 export function Album() {
   const { id } = useParams<{ id: string }>();
   const [album, setAlbum] = useState<AlbumType | null>(null);
@@ -76,8 +78,18 @@ export function Album() {
   return (
     <div className="pb-8">
       <div className="flex items-end gap-6 mb-8 pt-4">
-        <div className="w-[232px] h-[232px] bg-[#333] rounded shadow-2xl flex items-center justify-center flex-shrink-0">
-          <span className="text-8xl">💿</span>
+        <div className="w-[232px] h-[232px] bg-[#333] rounded shadow-2xl flex-shrink-0 overflow-hidden">
+          {album.cover_url ? (
+            <img 
+              src={`${API_BASE}${album.cover_url}`} 
+              alt={album.title}
+              className="w-full h-full object-cover"
+            />
+          ) : (
+            <div className="w-full h-full flex items-center justify-center">
+              <span className="text-8xl">💿</span>
+            </div>
+          )}
         </div>
         <div className="flex flex-col justify-end">
           <p className="text-sm text-white font-medium mb-2">Album</p>
