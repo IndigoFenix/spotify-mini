@@ -1,4 +1,4 @@
-# Spotify Clone
+# Spotify Mini
 
 A full-featured music streaming application clone built with React, TypeScript, FastAPI, and PostgreSQL.
 

@@ -33,15 +33,15 @@ export function Library() {
   if (!isAuthenticated) {
     return (
       <div className="text-center py-12">
-        <p className="text-xl font-semibold text-white mb-2">
+        <p className="text-xl font-semibold text-[var(--text-primary)] mb-2">
           Sign in to see your library
         </p>
-        <p className="text-spotify-light-gray mb-4">
+        <p className="text-[var(--text-secondary)] mb-4">
           Create playlists and save your favorite songs
         </p>
         <Link
           to="/login"
-          className="inline-block bg-white text-black px-8 py-3 rounded-full font-semibold hover:scale-105 transition-transform"
+          className="inline-block bg-[var(--button-primary-bg)] text-[var(--button-primary-text)] px-8 py-3 rounded-full font-semibold hover:scale-105 transition-transform"
         >
           Log in
         </Link>
@@ -52,7 +52,7 @@ export function Library() {
   if (loading) {
     return (
       <div className="flex items-center justify-center h-64">
-        <div className="w-8 h-8 border-4 border-spotify-green border-t-transparent rounded-full animate-spin"></div>
+        <div className="w-8 h-8 border-4 border-[var(--accent-color)] border-t-transparent rounded-full animate-spin"></div>
       </div>
     );
   }
@@ -60,10 +60,10 @@ export function Library() {
   return (
     <div>
       <div className="flex items-center justify-between mb-6">
-        <h1 className="text-2xl font-bold text-white">Your Library</h1>
+        <h1 className="text-2xl font-bold text-[var(--text-primary)]">Your Library</h1>
         <button
           onClick={handleCreatePlaylist}
-          className="flex items-center gap-2 text-spotify-light-gray hover:text-white transition-colors"
+          className="flex items-center gap-2 text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
         >
           <Plus size={20} />
         </button>
@@ -71,28 +71,28 @@ export function Library() {
 
       <Link
         to="/liked"
-        className="flex items-center gap-4 p-4 bg-white/5 rounded-md hover:bg-white/10 transition-colors mb-4"
+        className="flex items-center gap-4 p-4 bg-[var(--bg-elevated)]/50 rounded-md hover:bg-[var(--bg-elevated)] transition-colors mb-4"
       >
-        <div className="w-12 h-12 bg-gradient-to-br from-indigo-800 to-spotify-light-gray rounded flex items-center justify-center">
-          <Music size={20} className="text-white" />
+        <div className="w-12 h-12 bg-gradient-to-br from-[var(--gradient-liked-start)] to-[var(--gradient-liked-end)] rounded flex items-center justify-center">
+          <Music size={20} className="text-[var(--text-primary)]" />
         </div>
         <div>
-          <p className="font-semibold text-white">Liked Songs</p>
-          <p className="text-sm text-spotify-light-gray">Playlist</p>
+          <p className="font-semibold text-[var(--text-primary)]">Liked Songs</p>
+          <p className="text-sm text-[var(--text-secondary)]">Playlist</p>
         </div>
       </Link>
 
       {playlists.length === 0 ? (
         <div className="text-center py-12">
-          <p className="text-xl font-semibold text-white mb-2">
+          <p className="text-xl font-semibold text-[var(--text-primary)] mb-2">
             Create your first playlist
           </p>
-          <p className="text-spotify-light-gray mb-4">
+          <p className="text-[var(--text-secondary)] mb-4">
             It's easy, we'll help you
           </p>
           <button
             onClick={handleCreatePlaylist}
-            className="bg-white text-black px-6 py-3 rounded-full font-semibold hover:scale-105 transition-transform"
+            className="bg-[var(--button-primary-bg)] text-[var(--button-primary-text)] px-6 py-3 rounded-full font-semibold hover:scale-105 transition-transform"
           >
             Create playlist
           </button>
@@ -103,14 +103,14 @@ export function Library() {
             <Link
               key={playlist.id}
               to={`/playlist/${playlist.id}`}
-              className="flex items-center gap-4 p-4 bg-white/5 rounded-md hover:bg-white/10 transition-colors"
+              className="flex items-center gap-4 p-4 bg-[var(--bg-elevated)]/50 rounded-md hover:bg-[var(--bg-elevated)] transition-colors"
             >
-              <div className="w-12 h-12 bg-spotify-gray rounded flex items-center justify-center">
-                <Music size={20} className="text-spotify-light-gray" />
+              <div className="w-12 h-12 bg-[var(--bg-tertiary)] rounded flex items-center justify-center">
+                <Music size={20} className="text-[var(--text-secondary)]" />
               </div>
               <div>
-                <p className="font-semibold text-white">{playlist.name}</p>
-                <p className="text-sm text-spotify-light-gray">
+                <p className="font-semibold text-[var(--text-primary)]">{playlist.name}</p>
+                <p className="text-sm text-[var(--text-secondary)]">
                   Playlist • {playlist.tracks.length} songs
                 </p>
               </div>

@@ -1,10 +1,11 @@
 from fastapi import APIRouter, Depends, HTTPException, status, Query
 from sqlalchemy.orm import Session, joinedload
-from sqlalchemy import or_
+from sqlalchemy import or_, func
 from typing import List, Optional, Any
+import math
 from ..core.database import get_db
 from ..models.models import Track, Like, User, Artist
-from ..schemas.schemas import TrackResponse, TrackCreate
+from ..schemas.schemas import TrackResponse, TrackCreate, PaginatedTracksResponse
 from .auth import get_current_user, get_optional_user
 
 router = APIRouter(prefix="/tracks", tags=["Tracks"])
@@ -45,25 +46,39 @@ def get_tracks(
     ).offset(skip).limit(limit).all()
     return add_like_status(tracks, current_user, db)
 
-@router.get("/search", response_model=List[TrackResponse])
+@router.get("/search", response_model=PaginatedTracksResponse)
 def search_tracks(
     q: str = Query(..., min_length=1),
-    skip: int = Query(0, ge=0),
-    limit: int = Query(20, ge=1, le=100),
+    page: int = Query(1, ge=1),
+    per_page: int = Query(10, ge=1, le=50),
     db: Session = Depends(get_db),
     current_user: Optional[User] = Depends(get_optional_user)
 ):
     search_term = f"%{q}%"
-    tracks = db.query(Track).options(
-        joinedload(Track.artist),
-        joinedload(Track.album)
-    ).join(Track.artist).filter(
+    
+    base_query = db.query(Track).join(Track.artist).filter(
         or_(
             Track.title.ilike(search_term),
             Artist.name.ilike(search_term)
         )
-    ).offset(skip).limit(limit).all()
-    return add_like_status(tracks, current_user, db)
+    )
+    
+    total = base_query.count()
+    total_pages = math.ceil(total / per_page) if total > 0 else 1
+    
+    offset = (page - 1) * per_page
+    tracks = base_query.options(
+        joinedload(Track.artist),
+        joinedload(Track.album)
+    ).offset(offset).limit(per_page).all()
+    
+    return PaginatedTracksResponse(
+        tracks=add_like_status(tracks, current_user, db),
+        total=total,
+        page=page,
+        per_page=per_page,
+        total_pages=total_pages
+    )
 
 @router.get("/{track_id}", response_model=TrackResponse)
 def get_track(

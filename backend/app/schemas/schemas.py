@@ -117,3 +117,10 @@ class SearchQuery(BaseModel):
     q: str
     limit: Optional[int] = 20
     offset: Optional[int] = 0
+
+class PaginatedTracksResponse(BaseModel):
+    tracks: List[TrackResponse]
+    total: int
+    page: int
+    per_page: int
+    total_pages: int

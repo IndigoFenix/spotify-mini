@@ -44,23 +44,23 @@ export function Home() {
   if (loading) {
     return (
       <div className="flex items-center justify-center h-64">
-        <div className="w-8 h-8 border-4 border-[#1db954] border-t-transparent rounded-full animate-spin"></div>
+        <div className="w-8 h-8 border-4 border-[var(--accent-color)] border-t-transparent rounded-full animate-spin"></div>
       </div>
     );
   }
 
   return (
     <div className="pb-8">
-      <h1 className="text-3xl font-bold text-white mb-6">{getGreeting()}</h1>
+      <h1 className="page-title text-3xl font-bold text-[var(--text-primary)] mb-6">{getGreeting()}</h1>
 
       <div className="grid grid-cols-2 lg:grid-cols-3 gap-2 mb-10">
         {albums.slice(0, 6).map((album) => (
           <Link
             key={album.id}
             to={`/album/${album.id}`}
-            className="flex items-center bg-white/10 hover:bg-white/20 rounded overflow-hidden transition-all group relative"
+            className="album-card-compact flex items-center bg-[var(--bg-elevated)] hover:bg-[var(--bg-highlight)] rounded overflow-hidden transition-all group relative"
           >
-            <div className="w-20 h-20 bg-[#333] flex-shrink-0 shadow-lg">
+            <div className="w-20 h-20 bg-[var(--bg-elevated)] flex-shrink-0 shadow-lg">
               {album.cover_url ? (
                 <img 
                   src={`${API_BASE}${album.cover_url}`} 
@@ -73,12 +73,12 @@ export function Home() {
                 </div>
               )}
             </div>
-            <span className="px-4 font-bold text-white text-sm truncate flex-1">
+            <span className="px-4 font-bold text-[var(--text-primary)] text-sm truncate flex-1">
               {album.title}
             </span>
             <div className="absolute right-4 opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-300">
-              <button className="w-12 h-12 bg-[#1db954] rounded-full flex items-center justify-center shadow-xl hover:scale-105 hover:bg-[#1ed760] transition-all">
-                <Play size={22} className="text-black ml-1" fill="black" />
+              <button className="play-btn w-12 h-12 p-0 bg-[var(--accent-color)] rounded-full flex items-center justify-center shadow-xl hover:scale-105 hover:bg-[var(--accent-color-hover)] transition-all">
+                <Play size={22} className="text-[var(--text-inverse)] ml-1" fill="currentColor" />
               </button>
             </div>
           </Link>
@@ -87,8 +87,8 @@ export function Home() {
 
       <section className="mb-10">
         <div className="flex items-center justify-between mb-5">
-          <h2 className="text-2xl font-bold text-white hover:underline cursor-pointer">Popular Artists</h2>
-          <Link to="/artists" className="text-sm text-[#b3b3b3] hover:underline font-bold uppercase tracking-wider">
+          <h2 className="section-title text-2xl font-bold text-[var(--text-primary)] hover:underline cursor-pointer">Popular Artists</h2>
+          <Link to="/artists" className="section-link text-sm text-[var(--text-secondary)] hover:underline font-bold uppercase tracking-wider">
             Show all
           </Link>
         </div>
@@ -97,10 +97,10 @@ export function Home() {
             <Link
               key={artist.id}
               to={`/artist/${artist.id}`}
-              className="bg-[#181818] hover:bg-[#282828] p-4 rounded-lg transition-all duration-300 group"
+              className="artist-card bg-[var(--bg-secondary)] hover:bg-[var(--bg-elevated)] p-4 rounded-lg transition-all duration-300 group"
             >
               <div className="relative mb-4">
-                <div className="w-full aspect-square bg-[#333] rounded-full overflow-hidden shadow-xl">
+                <div className="w-full aspect-square bg-[var(--bg-elevated)] rounded-full overflow-hidden shadow-xl">
                   {artist.image_url ? (
                     <img 
                       src={`${API_BASE}${artist.image_url}`} 
@@ -114,13 +114,13 @@ export function Home() {
                   )}
                 </div>
                 <div className="absolute bottom-2 right-2 opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-300">
-                  <button className="w-12 h-12 bg-[#1db954] rounded-full flex items-center justify-center shadow-xl hover:scale-105 hover:bg-[#1ed760] transition-all">
-                    <Play size={22} className="text-black ml-1" fill="black" />
+                  <button className="play-btn w-12 h-12 p-0 bg-[var(--accent-color)] rounded-full flex items-center justify-center shadow-xl hover:scale-105 hover:bg-[var(--accent-color-hover)] transition-all">
+                    <Play size={22} className="text-[var(--text-inverse)] ml-1" fill="currentColor" />
                   </button>
                 </div>
               </div>
-              <p className="font-bold text-white truncate mb-1">{artist.name}</p>
-              <p className="text-sm text-[#b3b3b3]">Artist</p>
+              <p className="font-bold text-[var(--text-primary)] truncate mb-1">{artist.name}</p>
+              <p className="text-sm text-[var(--text-secondary)]">Artist</p>
             </Link>
           ))}
         </div>
@@ -128,17 +128,17 @@ export function Home() {
 
       <section className="mb-10">
         <div className="flex items-center justify-between mb-5">
-          <h2 className="text-2xl font-bold text-white hover:underline cursor-pointer">Popular Tracks</h2>
+          <h2 className="section-title text-2xl font-bold text-[var(--text-primary)] hover:underline cursor-pointer">Popular Tracks</h2>
         </div>
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6">
           {tracks.slice(0, 5).map((track) => (
             <div
               key={track.id}
               onClick={() => playTrack(track, tracks)}
-              className="bg-[#181818] hover:bg-[#282828] p-4 rounded-lg transition-all duration-300 cursor-pointer group"
+              className="track-card bg-[var(--bg-secondary)] hover:bg-[var(--bg-elevated)] p-4 rounded-lg transition-all duration-300 cursor-pointer group"
             >
               <div className="relative mb-4">
-                <div className="w-full aspect-square bg-[#333] rounded-md overflow-hidden shadow-lg">
+                <div className="w-full aspect-square bg-[var(--bg-elevated)] rounded-md overflow-hidden shadow-lg">
                   {track.album?.cover_url ? (
                     <img 
                       src={`${API_BASE}${track.album.cover_url}`} 
@@ -152,13 +152,13 @@ export function Home() {
                   )}
                 </div>
                 <div className="absolute bottom-2 right-2 opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-300">
-                  <button className="w-12 h-12 bg-[#1db954] rounded-full flex items-center justify-center shadow-xl hover:scale-105 hover:bg-[#1ed760] transition-all">
-                    <Play size={22} className="text-black ml-1" fill="black" />
+                  <button className="play-btn w-12 h-12 p-0 bg-[var(--accent-color)] rounded-full flex items-center justify-center shadow-xl hover:scale-105 hover:bg-[var(--accent-color-hover)] transition-all">
+                    <Play size={22} className="text-[var(--text-inverse)] ml-1" fill="currentColor" />
                   </button>
                 </div>
               </div>
-              <p className="font-bold text-white truncate mb-1">{track.title}</p>
-              <p className="text-sm text-[#b3b3b3] truncate">{track.artist?.name}</p>
+              <p className="font-bold text-[var(--text-primary)] truncate mb-1">{track.title}</p>
+              <p className="text-sm text-[var(--text-secondary)] truncate">{track.artist?.name}</p>
             </div>
           ))}
         </div>
@@ -166,8 +166,8 @@ export function Home() {
 
       <section>
         <div className="flex items-center justify-between mb-5">
-          <h2 className="text-2xl font-bold text-white hover:underline cursor-pointer">Albums</h2>
-          <Link to="/albums" className="text-sm text-[#b3b3b3] hover:underline font-bold uppercase tracking-wider">
+          <h2 className="section-title text-2xl font-bold text-[var(--text-primary)] hover:underline cursor-pointer">Albums</h2>
+          <Link to="/albums" className="section-link text-sm text-[var(--text-secondary)] hover:underline font-bold uppercase tracking-wider">
             Show all
           </Link>
         </div>
@@ -176,10 +176,10 @@ export function Home() {
             <Link
               key={album.id}
               to={`/album/${album.id}`}
-              className="bg-[#181818] hover:bg-[#282828] p-4 rounded-lg transition-all duration-300 group"
+              className="album-card bg-[var(--bg-secondary)] hover:bg-[var(--bg-elevated)] p-4 rounded-lg transition-all duration-300 group"
             >
               <div className="relative mb-4">
-                <div className="w-full aspect-square bg-[#333] rounded-md overflow-hidden shadow-lg">
+                <div className="w-full aspect-square bg-[var(--bg-elevated)] rounded-md overflow-hidden shadow-lg">
                   {album.cover_url ? (
                     <img 
                       src={`${API_BASE}${album.cover_url}`} 
@@ -193,13 +193,13 @@ export function Home() {
                   )}
                 </div>
                 <div className="absolute bottom-2 right-2 opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-300">
-                  <button className="w-12 h-12 bg-[#1db954] rounded-full flex items-center justify-center shadow-xl hover:scale-105 hover:bg-[#1ed760] transition-all">
-                    <Play size={22} className="text-black ml-1" fill="black" />
+                  <button className="play-btn w-12 h-12 p-0 bg-[var(--accent-color)] rounded-full flex items-center justify-center shadow-xl hover:scale-105 hover:bg-[var(--accent-color-hover)] transition-all">
+                    <Play size={22} className="text-[var(--text-inverse)] ml-1" fill="currentColor" />
                   </button>
                 </div>
               </div>
-              <p className="font-bold text-white truncate mb-1">{album.title}</p>
-              <p className="text-sm text-[#b3b3b3] truncate">
+              <p className="font-bold text-[var(--text-primary)] truncate mb-1">{album.title}</p>
+              <p className="text-sm text-[var(--text-secondary)] truncate">
                 {album.release_year} • {album.artist?.name}
               </p>
             </Link>

@@ -63,8 +63,8 @@ export function Player() {
 
   if (!currentTrack) {
     return (
-      <footer className="h-[90px] bg-black border-t border-[#282828] flex items-center justify-center">
-        <p className="text-[#b3b3b3] text-sm">Select a track to play</p>
+      <footer className="player-container h-[90px] border-t flex items-center justify-center transition-colors duration-300 bg-[var(--bg-primary)] border-[var(--player-border)]">
+        <p className="text-[var(--text-secondary)] text-sm">Select a track to play</p>
       </footer>
     );
   }
@@ -72,9 +72,9 @@ export function Player() {
   const progressPercent = duration ? (progress / duration) * 100 : 0;
 
   return (
-    <footer className="h-[90px] bg-black border-t border-[#282828] px-4 grid grid-cols-3 items-center">
-      <div className="flex items-center gap-4">
-        <div className="w-14 h-14 bg-[#282828] rounded flex-shrink-0 overflow-hidden">
+    <footer className="player-container h-[90px] border-t px-4 grid grid-cols-3 items-center transition-colors duration-300 bg-[var(--bg-primary)] border-[var(--player-border)]">
+      <div className="player-track-info flex items-center gap-4">
+        <div className="w-14 h-14 bg-[var(--bg-elevated)] rounded flex-shrink-0 overflow-hidden">
           {currentTrack.album?.cover_url ? (
             <img 
               src={`${API_BASE}${currentTrack.album.cover_url}`} 
@@ -88,53 +88,53 @@ export function Player() {
           )}
         </div>
         <div className="min-w-0">
-          <p className="text-white text-sm font-medium truncate hover:underline cursor-pointer">
+          <p className="text-[var(--text-primary)] text-sm font-medium truncate hover:underline cursor-pointer">
             {currentTrack.title}
           </p>
-          <p className="text-[#b3b3b3] text-xs truncate hover:underline cursor-pointer hover:text-white">
+          <p className="text-[var(--text-secondary)] text-xs truncate hover:underline cursor-pointer hover:text-[var(--text-primary)]">
             {currentTrack.artist?.name}
           </p>
         </div>
         {isAuthenticated && (
           <button
             onClick={handleLike}
-            className={`ml-4 ${isLiked ? 'text-[#1db954]' : 'text-[#b3b3b3] hover:text-white'} transition-colors`}
+            className={`ml-4 p-0 ${isLiked ? 'text-[var(--accent-color)]' : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'} transition-colors`}
           >
             <Heart size={18} fill={isLiked ? 'currentColor' : 'none'} />
           </button>
         )}
       </div>
 
-      <div className="flex flex-col items-center gap-2 max-w-[722px] w-full mx-auto">
+      <div className="player-controls flex flex-col items-center gap-2 max-w-[722px] w-full mx-auto">
         <div className="flex items-center gap-6">
           <button
             onClick={playPrevious}
-            className="text-[#b3b3b3] hover:text-white transition-colors"
+            className="p-0 text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
           >
             <SkipBack size={22} fill="currentColor" />
           </button>
           <button
             onClick={togglePlay}
-            className="w-8 h-8 bg-white rounded-full flex items-center justify-center hover:scale-105 transition-transform"
+            className="play-button w-8 h-8 p-0 rounded-full flex items-center justify-center hover:scale-105 transition-transform bg-[var(--button-primary-bg)]"
           >
             {isPlaying ? (
-              <Pause size={18} className="text-black" fill="black" />
+              <Pause size={18} className="text-[var(--button-primary-text)]" fill="currentColor" />
             ) : (
-              <Play size={18} className="text-black ml-0.5" fill="black" />
+              <Play size={18} className="ml-0.5 text-[var(--button-primary-text)]" fill="currentColor" />
             )}
           </button>
           <button
             onClick={playNext}
-            className="text-[#b3b3b3] hover:text-white transition-colors"
+            className="p-0 text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
           >
             <SkipForward size={22} fill="currentColor" />
           </button>
         </div>
-        <div className="flex items-center gap-2 w-full">
-          <span className="text-[11px] text-[#b3b3b3] w-10 text-right font-medium">
+        <div className="player-progress flex items-center gap-2 w-full">
+          <span className="text-[11px] text-[var(--text-secondary)] w-10 text-right font-medium">
             {formatTime(progress)}
           </span>
-          <div className="flex-1 h-1 bg-[#4d4d4d] rounded-full group relative cursor-pointer"
+          <div className="flex-1 h-1 rounded-full group relative cursor-pointer bg-[var(--progress-track)]"
             onClick={(e) => {
               const rect = e.currentTarget.getBoundingClientRect();
               const percent = (e.clientX - rect.left) / rect.width;
@@ -142,24 +142,24 @@ export function Player() {
             }}
           >
             <div 
-              className="h-full bg-white group-hover:bg-[#1db954] rounded-full relative transition-colors"
+              className="h-full group-hover:bg-[var(--accent-color)] rounded-full relative transition-colors bg-[var(--progress-fill)]"
               style={{ width: `${progressPercent}%` }}
             >
-              <div className="absolute right-0 top-1/2 -translate-y-1/2 w-3 h-3 bg-white rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
+              <div className="absolute right-0 top-1/2 -translate-y-1/2 w-3 h-3 rounded-full opacity-0 group-hover:opacity-100 transition-opacity bg-[var(--progress-fill)]" />
             </div>
           </div>
-          <span className="text-[11px] text-[#b3b3b3] w-10 font-medium">
+          <span className="text-[11px] text-[var(--text-secondary)] w-10 font-medium">
             {formatTime(duration)}
           </span>
         </div>
       </div>
 
-      <div className="flex items-center gap-2 justify-end">
-        <button onClick={toggleMute} className="text-[#b3b3b3] hover:text-white transition-colors">
+      <div className="player-volume flex items-center gap-2 justify-end">
+        <button onClick={toggleMute} className="p-0 text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors">
           {isMuted || volume === 0 ? <VolumeX size={20} /> : <Volume2 size={20} />}
         </button>
         <div 
-          className="w-24 h-1 bg-[#4d4d4d] rounded-full group relative cursor-pointer"
+          className="w-24 h-1 rounded-full group relative cursor-pointer bg-[var(--progress-track)]"
           onClick={(e) => {
             const rect = e.currentTarget.getBoundingClientRect();
             const percent = (e.clientX - rect.left) / rect.width;
@@ -168,10 +168,10 @@ export function Player() {
           }}
         >
           <div 
-            className="h-full bg-white group-hover:bg-[#1db954] rounded-full relative transition-colors"
+            className="h-full group-hover:bg-[var(--accent-color)] rounded-full relative transition-colors bg-[var(--progress-fill)]"
             style={{ width: `${volume * 100}%` }}
           >
-            <div className="absolute right-0 top-1/2 -translate-y-1/2 w-3 h-3 bg-white rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
+            <div className="absolute right-0 top-1/2 -translate-y-1/2 w-3 h-3 rounded-full opacity-0 group-hover:opacity-100 transition-opacity bg-[var(--progress-fill)]" />
           </div>
         </div>
       </div>

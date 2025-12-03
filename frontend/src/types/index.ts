@@ -52,3 +52,11 @@ export interface AuthState {
   isAuthenticated: boolean;
   isLoading: boolean;
 }
+
+export interface PaginatedTracks {
+  tracks: Track[];
+  total: number;
+  page: number;
+  per_page: number;
+  total_pages: number;
+}

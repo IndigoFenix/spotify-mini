@@ -62,23 +62,23 @@ export function Album() {
   if (loading) {
     return (
       <div className="flex items-center justify-center h-64">
-        <div className="w-8 h-8 border-4 border-[#1db954] border-t-transparent rounded-full animate-spin"></div>
+        <div className="loading-spinner w-8 h-8 border-4 border-[var(--accent-color)] border-t-transparent rounded-full animate-spin"></div>
       </div>
     );
   }
 
   if (!album) {
     return (
-      <div className="text-center py-12">
-        <p className="text-xl font-semibold text-white">Album not found</p>
+      <div className="empty-state text-center py-12">
+        <p className="text-xl font-semibold text-[var(--text-primary)]">Album not found</p>
       </div>
     );
   }
 
   return (
     <div className="pb-8">
-      <div className="flex items-end gap-6 mb-8 pt-4">
-        <div className="w-[232px] h-[232px] bg-[#333] rounded shadow-2xl flex-shrink-0 overflow-hidden">
+      <div className="detail-header flex items-end gap-6 mb-8 pt-4">
+        <div className="detail-cover w-[232px] h-[232px] bg-[var(--bg-tertiary)] rounded shadow-2xl flex-shrink-0 overflow-hidden">
           {album.cover_url ? (
             <img 
               src={`${API_BASE}${album.cover_url}`} 
@@ -92,19 +92,19 @@ export function Album() {
           )}
         </div>
         <div className="flex flex-col justify-end">
-          <p className="text-sm text-white font-medium mb-2">Album</p>
-          <h1 className="text-6xl font-black text-white mb-6 tracking-tight">{album.title}</h1>
-          <div className="flex items-center gap-1 text-sm">
+          <p className="text-sm text-[var(--text-primary)] font-medium mb-2">Album</p>
+          <h1 className="detail-title text-6xl font-black text-[var(--text-primary)] mb-6 tracking-tight">{album.title}</h1>
+          <div className="detail-meta flex items-center gap-1 text-sm">
             <Link
               to={`/artist/${album.artist_id}`}
-              className="font-bold text-white hover:underline"
+              className="font-bold text-[var(--text-primary)] hover:underline"
             >
               {album.artist?.name}
             </Link>
-            <span className="text-white mx-1">•</span>
-            <span className="text-white">{album.release_year}</span>
-            <span className="text-white mx-1">•</span>
-            <span className="text-[#b3b3b3]">{tracks.length} songs, {getTotalDuration()}</span>
+            <span className="text-[var(--text-primary)] mx-1">•</span>
+            <span className="text-[var(--text-primary)]">{album.release_year}</span>
+            <span className="text-[var(--text-primary)] mx-1">•</span>
+            <span className="text-[var(--text-secondary)]">{tracks.length} songs, {getTotalDuration()}</span>
           </div>
         </div>
       </div>
@@ -113,12 +113,12 @@ export function Album() {
         <button
           onClick={handlePlayPause}
           disabled={tracks.length === 0}
-          className="w-14 h-14 bg-[#1db954] rounded-full flex items-center justify-center hover:scale-105 hover:bg-[#1ed760] transition-all shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
+          className="play-btn w-14 h-14 bg-[var(--accent-color)] rounded-full flex items-center justify-center hover:scale-105 hover:bg-[var(--accent-color-hover)] transition-all shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
         >
           {isAlbumPlaying ? (
-            <Pause size={28} className="text-black" fill="black" />
+            <Pause size={28} className="text-[var(--text-inverse)]" fill="currentColor" />
           ) : (
-            <Play size={28} className="text-black ml-1" fill="black" />
+            <Play size={28} className="text-[var(--text-inverse)] ml-1" fill="currentColor" />
           )}
         </button>
       </div>

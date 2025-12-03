@@ -7,7 +7,7 @@ services:
     environment:
       POSTGRES_DB: spotify_clone
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: ${DB_PASSWORD:-changeme}
+      POSTGRES_PASSWORD: zorro123
     volumes:
       - pgdata:/var/lib/postgresql/data
     ports:
@@ -27,7 +27,7 @@ services:
     ports:
       - "8000:8000"
     environment:
-      DATABASE_URL: postgresql://postgres:${DB_PASSWORD:-changeme}@db:5432/spotify_clone
+      DATABASE_URL: postgresql://postgres:zorro123@db:5432/spotify_clone
       SESSION_SECRET: ${SESSION_SECRET:-your-secret-key-change-in-production}
     depends_on:
       db:

@@ -247,6 +247,246 @@
       "album_id": 7,
       "duration_seconds": 256,
       "audio_url": "/api/audio/track5.mp3"
+    },
+    {
+      "id": 21,
+      "title": "Shadows in the Night",
+      "artist_id": 1,
+      "album_id": 1,
+      "duration_seconds": 223,
+      "audio_url": "/api/audio/track1.mp3"
+    },
+    {
+      "id": 22,
+      "title": "Crystal Waters",
+      "artist_id": 1,
+      "album_id": 1,
+      "duration_seconds": 245,
+      "audio_url": "/api/audio/track2.mp3"
+    },
+    {
+      "id": 23,
+      "title": "Velvet Sky",
+      "artist_id": 1,
+      "album_id": 6,
+      "duration_seconds": 278,
+      "audio_url": "/api/audio/track3.mp3"
+    },
+    {
+      "id": 24,
+      "title": "Echoes of Tomorrow",
+      "artist_id": 1,
+      "album_id": 6,
+      "duration_seconds": 312,
+      "audio_url": "/api/audio/track4.mp3"
+    },
+    {
+      "id": 25,
+      "title": "Blazing Trail",
+      "artist_id": 2,
+      "album_id": 2,
+      "duration_seconds": 267,
+      "audio_url": "/api/audio/track5.mp3"
+    },
+    {
+      "id": 26,
+      "title": "Electric Storm",
+      "artist_id": 2,
+      "album_id": 2,
+      "duration_seconds": 289,
+      "audio_url": "/api/audio/track1.mp3"
+    },
+    {
+      "id": 27,
+      "title": "Wild Hearts",
+      "artist_id": 2,
+      "album_id": 2,
+      "duration_seconds": 234,
+      "audio_url": "/api/audio/track2.mp3"
+    },
+    {
+      "id": 28,
+      "title": "Sunset Boulevard",
+      "artist_id": 3,
+      "album_id": 3,
+      "duration_seconds": 198,
+      "audio_url": "/api/audio/track3.mp3"
+    },
+    {
+      "id": 29,
+      "title": "Dancing Shadows",
+      "artist_id": 3,
+      "album_id": 3,
+      "duration_seconds": 212,
+      "audio_url": "/api/audio/track4.mp3"
+    },
+    {
+      "id": 30,
+      "title": "Moonlit Garden",
+      "artist_id": 3,
+      "album_id": 3,
+      "duration_seconds": 256,
+      "audio_url": "/api/audio/track5.mp3"
+    },
+    {
+      "id": 31,
+      "title": "Neon Pulse",
+      "artist_id": 4,
+      "album_id": 4,
+      "duration_seconds": 301,
+      "audio_url": "/api/audio/track1.mp3"
+    },
+    {
+      "id": 32,
+      "title": "Arcade Dreams",
+      "artist_id": 4,
+      "album_id": 4,
+      "duration_seconds": 278,
+      "audio_url": "/api/audio/track2.mp3"
+    },
+    {
+      "id": 33,
+      "title": "Synthwave Sunset",
+      "artist_id": 4,
+      "album_id": 7,
+      "duration_seconds": 334,
+      "audio_url": "/api/audio/track3.mp3"
+    },
+    {
+      "id": 34,
+      "title": "Laser Night",
+      "artist_id": 4,
+      "album_id": 7,
+      "duration_seconds": 287,
+      "audio_url": "/api/audio/track4.mp3"
+    },
+    {
+      "id": 35,
+      "title": "Chromatic Wave",
+      "artist_id": 4,
+      "album_id": 7,
+      "duration_seconds": 256,
+      "audio_url": "/api/audio/track5.mp3"
+    },
+    {
+      "id": 36,
+      "title": "Distant Mountains",
+      "artist_id": 5,
+      "album_id": 5,
+      "duration_seconds": 289,
+      "audio_url": "/api/audio/track1.mp3"
+    },
+    {
+      "id": 37,
+      "title": "River of Dreams",
+      "artist_id": 5,
+      "album_id": 5,
+      "duration_seconds": 245,
+      "audio_url": "/api/audio/track2.mp3"
+    },
+    {
+      "id": 38,
+      "title": "Wanderlust",
+      "artist_id": 5,
+      "album_id": 5,
+      "duration_seconds": 312,
+      "audio_url": "/api/audio/track3.mp3"
+    },
+    {
+      "id": 39,
+      "title": "Northern Lights",
+      "artist_id": 1,
+      "album_id": 1,
+      "duration_seconds": 267,
+      "audio_url": "/api/audio/track4.mp3"
+    },
+    {
+      "id": 40,
+      "title": "Deep Blue",
+      "artist_id": 1,
+      "album_id": 6,
+      "duration_seconds": 234,
+      "audio_url": "/api/audio/track5.mp3"
+    },
+    {
+      "id": 41,
+      "title": "Power Surge",
+      "artist_id": 2,
+      "album_id": 2,
+      "duration_seconds": 278,
+      "audio_url": "/api/audio/track1.mp3"
+    },
+    {
+      "id": 42,
+      "title": "Summer Breeze",
+      "artist_id": 3,
+      "album_id": 3,
+      "duration_seconds": 189,
+      "audio_url": "/api/audio/track2.mp3"
+    },
+    {
+      "id": 43,
+      "title": "Digital Paradise",
+      "artist_id": 4,
+      "album_id": 4,
+      "duration_seconds": 323,
+      "audio_url": "/api/audio/track3.mp3"
+    },
+    {
+      "id": 44,
+      "title": "Open Road",
+      "artist_id": 5,
+      "album_id": 5,
+      "duration_seconds": 267,
+      "audio_url": "/api/audio/track4.mp3"
+    },
+    {
+      "id": 45,
+      "title": "Twilight Zone",
+      "artist_id": 1,
+      "album_id": 1,
+      "duration_seconds": 298,
+      "audio_url": "/api/audio/track5.mp3"
+    },
+    {
+      "id": 46,
+      "title": "Burning Desire",
+      "artist_id": 2,
+      "album_id": 2,
+      "duration_seconds": 256,
+      "audio_url": "/api/audio/track1.mp3"
+    },
+    {
+      "id": 47,
+      "title": "Whisper in Wind",
+      "artist_id": 3,
+      "album_id": 3,
+      "duration_seconds": 201,
+      "audio_url": "/api/audio/track2.mp3"
+    },
+    {
+      "id": 48,
+      "title": "Future Funk",
+      "artist_id": 4,
+      "album_id": 4,
+      "duration_seconds": 289,
+      "audio_url": "/api/audio/track3.mp3"
+    },
+    {
+      "id": 49,
+      "title": "Endless Journey",
+      "artist_id": 5,
+      "album_id": 5,
+      "duration_seconds": 345,
+      "audio_url": "/api/audio/track4.mp3"
+    },
+    {
+      "id": 50,
+      "title": "Starlight Express",
+      "artist_id": 4,
+      "album_id": 7,
+      "duration_seconds": 312,
+      "audio_url": "/api/audio/track5.mp3"
     }
   ]
 }

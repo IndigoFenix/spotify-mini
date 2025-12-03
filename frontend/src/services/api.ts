@@ -1,5 +1,5 @@
 import axios from 'axios';
-import type { Track, Album, Artist, Playlist, User } from '../types';
+import type { Track, Album, Artist, Playlist, User, PaginatedTracks } from '../types';
 
 const API_BASE = '/api';
 
@@ -53,8 +53,8 @@ export const trackService = {
     const response = await api.get(`/tracks/${id}`);
     return response.data;
   },
-  searchTracks: async (query: string, skip = 0, limit = 20): Promise<Track[]> => {
-    const response = await api.get(`/tracks/search?q=${encodeURIComponent(query)}&skip=${skip}&limit=${limit}`);
+  searchTracks: async (query: string, page = 1, perPage = 10): Promise<PaginatedTracks> => {
+    const response = await api.get(`/tracks/search?q=${encodeURIComponent(query)}&page=${page}&per_page=${perPage}`);
     return response.data;
   },
   incrementPlayCount: async (id: number) => {

@@ -1,1 +1,1 @@
-# Spotify Clone Backend App
+# Spotify Mini Backend App

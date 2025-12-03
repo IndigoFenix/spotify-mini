@@ -58,7 +58,7 @@ export function Artist() {
   if (loading) {
     return (
       <div className="flex items-center justify-center h-64">
-        <div className="w-8 h-8 border-4 border-[#1db954] border-t-transparent rounded-full animate-spin"></div>
+        <div className="w-8 h-8 border-4 border-[var(--accent-color)] border-t-transparent rounded-full animate-spin"></div>
       </div>
     );
   }
@@ -66,7 +66,7 @@ export function Artist() {
   if (!artist) {
     return (
       <div className="text-center py-12">
-        <p className="text-xl font-semibold text-white">Artist not found</p>
+        <p className="text-xl font-semibold text-[var(--text-primary)]">Artist not found</p>
       </div>
     );
   }
@@ -74,7 +74,7 @@ export function Artist() {
   return (
     <div className="pb-8">
       <div className="flex items-end gap-6 mb-6 pt-12">
-        <div className="w-[232px] h-[232px] bg-[#333] rounded-full shadow-2xl flex-shrink-0 overflow-hidden">
+        <div className="w-[232px] h-[232px] bg-[var(--bg-tertiary)] rounded-full shadow-2xl flex-shrink-0 overflow-hidden">
           {artist.image_url ? (
             <img 
               src={`${API_BASE}${artist.image_url}`} 
@@ -88,9 +88,9 @@ export function Artist() {
           )}
         </div>
         <div className="flex flex-col justify-end pb-2">
-          <p className="text-sm text-white font-medium mb-2">Artist</p>
-          <h1 className="text-7xl font-black text-white mb-6 tracking-tight">{artist.name}</h1>
-          <p className="text-white text-sm">
+          <p className="text-sm text-[var(--text-primary)] font-medium mb-2">Artist</p>
+          <h1 className="text-7xl font-black text-[var(--text-primary)] mb-6 tracking-tight">{artist.name}</h1>
+          <p className="text-[var(--text-primary)] text-sm">
             {artist.monthly_listeners?.toLocaleString()} monthly listeners
           </p>
         </div>
@@ -100,24 +100,24 @@ export function Artist() {
         <button
           onClick={handlePlayPause}
           disabled={tracks.length === 0}
-          className="w-14 h-14 bg-[#1db954] rounded-full flex items-center justify-center hover:scale-105 hover:bg-[#1ed760] transition-all shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
+          className="w-14 h-14 bg-[var(--accent-color)] rounded-full flex items-center justify-center hover:scale-105 hover:bg-[var(--accent-color-hover)] transition-all shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
         >
           {isArtistPlaying ? (
-            <Pause size={28} className="text-black" fill="black" />
+            <Pause size={28} className="text-[var(--text-inverse)]" fill="currentColor" />
           ) : (
-            <Play size={28} className="text-black ml-1" fill="black" />
+            <Play size={28} className="text-[var(--text-inverse)] ml-1" fill="currentColor" />
           )}
         </button>
       </div>
 
       {artist.bio && (
         <div className="mb-8 max-w-2xl">
-          <p className="text-[#b3b3b3] leading-relaxed">{artist.bio}</p>
+          <p className="text-[var(--text-secondary)] leading-relaxed">{artist.bio}</p>
         </div>
       )}
 
       <section className="mb-10">
-        <h2 className="text-2xl font-bold text-white mb-4">Popular</h2>
+        <h2 className="text-2xl font-bold text-[var(--text-primary)] mb-4">Popular</h2>
         <TrackList
           tracks={tracks.slice(0, 5)}
           showAlbum={true}
@@ -128,16 +128,16 @@ export function Artist() {
 
       {albums.length > 0 && (
         <section>
-          <h2 className="text-2xl font-bold text-white mb-5">Discography</h2>
+          <h2 className="text-2xl font-bold text-[var(--text-primary)] mb-5">Discography</h2>
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6">
             {albums.map((album) => (
               <Link
                 key={album.id}
                 to={`/album/${album.id}`}
-                className="bg-[#181818] hover:bg-[#282828] p-4 rounded-lg transition-all duration-300 group"
+                className="bg-[var(--bg-secondary)] hover:bg-[var(--bg-elevated)] p-4 rounded-lg transition-all duration-300 group"
               >
                 <div className="relative mb-4">
-                  <div className="w-full aspect-square bg-[#333] rounded-md overflow-hidden shadow-lg">
+                  <div className="w-full aspect-square bg-[var(--bg-tertiary)] rounded-md overflow-hidden shadow-lg">
                     {album.cover_url ? (
                       <img 
                         src={`${API_BASE}${album.cover_url}`} 
@@ -151,13 +151,13 @@ export function Artist() {
                     )}
                   </div>
                   <div className="absolute bottom-2 right-2 opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-300">
-                    <button className="w-12 h-12 bg-[#1db954] rounded-full flex items-center justify-center shadow-xl hover:scale-105 hover:bg-[#1ed760] transition-all">
-                      <Play size={22} className="text-black ml-1" fill="black" />
+                    <button className="w-12 h-12 bg-[var(--accent-color)] rounded-full flex items-center justify-center shadow-xl hover:scale-105 hover:bg-[var(--accent-color-hover)] transition-all">
+                      <Play size={22} className="text-[var(--text-inverse)] ml-1" fill="currentColor" />
                     </button>
                   </div>
                 </div>
-                <p className="font-bold text-white truncate mb-1">{album.title}</p>
-                <p className="text-sm text-[#b3b3b3]">{album.release_year}</p>
+                <p className="font-bold text-[var(--text-primary)] truncate mb-1">{album.title}</p>
+                <p className="text-sm text-[var(--text-secondary)]">{album.release_year}</p>
               </Link>
             ))}
           </div>

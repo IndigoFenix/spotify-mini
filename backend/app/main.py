@@ -11,7 +11,7 @@ from .routes import auth, tracks, artists, albums, playlists, likes
 Base.metadata.create_all(bind=engine)
 
 app = FastAPI(
-    title="Spotify Clone API",
+    title="Spotify Mini API",
     description="A music streaming API similar to Spotify",
     version="1.0.0"
 )
@@ -31,7 +31,16 @@ app.include_router(albums.router, prefix="/api")
 app.include_router(playlists.router, prefix="/api")
 app.include_router(likes.router, prefix="/api")
 
-ASSETS_DIR = os.path.realpath(os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(__file__))), "assets"))
+def get_assets_dir():
+    file_based = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "assets"))
+    if os.path.exists(file_based):
+        return file_based
+    cwd_based = os.path.abspath(os.path.join(os.getcwd(), "assets"))
+    if os.path.exists(cwd_based):
+        return cwd_based
+    return file_based
+
+ASSETS_DIR = get_assets_dir()
 AUDIO_DIR = os.path.join(ASSETS_DIR, "audio")
 IMAGES_DIR = os.path.join(ASSETS_DIR, "images")
 
@@ -42,9 +51,10 @@ def validate_audio_filename(filename: str) -> str:
     if '..' in filename or '/' in filename or '\\' in filename:
         raise HTTPException(status_code=400, detail="Invalid filename")
     
-    file_path = os.path.realpath(os.path.join(AUDIO_DIR, filename))
+    file_path = os.path.abspath(os.path.join(AUDIO_DIR, filename))
+    audio_dir_abs = os.path.abspath(AUDIO_DIR)
     
-    if not file_path.startswith(AUDIO_DIR):
+    if not file_path.startswith(audio_dir_abs):
         raise HTTPException(status_code=400, detail="Invalid file path")
     
     if not os.path.exists(file_path):
@@ -62,9 +72,10 @@ def validate_image_path(category: str, filename: str) -> str:
     if '..' in filename or '/' in filename or '\\' in filename:
         raise HTTPException(status_code=400, detail="Invalid filename")
     
-    file_path = os.path.realpath(os.path.join(IMAGES_DIR, category, filename))
+    file_path = os.path.abspath(os.path.join(IMAGES_DIR, category, filename))
+    images_dir_abs = os.path.abspath(IMAGES_DIR)
     
-    if not file_path.startswith(IMAGES_DIR):
+    if not file_path.startswith(images_dir_abs):
         raise HTTPException(status_code=400, detail="Invalid file path")
     
     if not os.path.exists(file_path):

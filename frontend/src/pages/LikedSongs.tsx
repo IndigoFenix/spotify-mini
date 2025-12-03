@@ -40,12 +40,12 @@ export function LikedSongs() {
   if (!isAuthenticated) {
     return (
       <div className="text-center py-12">
-        <p className="text-xl font-semibold text-white mb-2">
+        <p className="text-xl font-semibold text-[var(--text-primary)] mb-2">
           Sign in to see your liked songs
         </p>
         <Link
           to="/login"
-          className="inline-block bg-white text-black px-8 py-3 rounded-full font-semibold hover:scale-105 transition-transform"
+          className="inline-block bg-[var(--button-primary-bg)] text-[var(--button-primary-text)] px-8 py-3 rounded-full font-semibold hover:scale-105 transition-transform"
         >
           Log in
         </Link>
@@ -56,7 +56,7 @@ export function LikedSongs() {
   if (loading) {
     return (
       <div className="flex items-center justify-center h-64">
-        <div className="w-8 h-8 border-4 border-spotify-green border-t-transparent rounded-full animate-spin"></div>
+        <div className="w-8 h-8 border-4 border-[var(--accent-color)] border-t-transparent rounded-full animate-spin"></div>
       </div>
     );
   }
@@ -64,13 +64,13 @@ export function LikedSongs() {
   return (
     <div>
       <div className="flex items-end gap-6 mb-8">
-        <div className="w-48 h-48 bg-gradient-to-br from-indigo-800 to-spotify-light-gray rounded shadow-xl flex items-center justify-center">
-          <Heart size={64} className="text-white" fill="white" />
+        <div className="w-48 h-48 bg-gradient-to-br from-[var(--gradient-liked-start)] to-[var(--gradient-liked-end)] rounded shadow-xl flex items-center justify-center">
+          <Heart size={64} className="text-[var(--text-primary)]" fill="currentColor" />
         </div>
         <div>
-          <p className="text-sm text-white uppercase">Playlist</p>
-          <h1 className="text-5xl font-bold text-white my-4">Liked Songs</h1>
-          <p className="text-spotify-light-gray text-sm">{tracks.length} songs</p>
+          <p className="text-sm text-[var(--text-primary)] uppercase">Playlist</p>
+          <h1 className="text-5xl font-bold text-[var(--text-primary)] my-4">Liked Songs</h1>
+          <p className="text-[var(--text-secondary)] text-sm">{tracks.length} songs</p>
         </div>
       </div>
 
@@ -78,18 +78,18 @@ export function LikedSongs() {
         <button
           onClick={handlePlayAll}
           disabled={tracks.length === 0}
-          className="w-14 h-14 bg-spotify-green rounded-full flex items-center justify-center hover:scale-105 transition-transform disabled:opacity-50 disabled:cursor-not-allowed"
+          className="w-14 h-14 bg-[var(--accent-color)] rounded-full flex items-center justify-center hover:scale-105 transition-transform disabled:opacity-50 disabled:cursor-not-allowed"
         >
-          <Play size={28} className="text-black ml-1" fill="black" />
+          <Play size={28} className="text-[var(--text-inverse)] ml-1" fill="currentColor" />
         </button>
       </div>
 
       {tracks.length === 0 ? (
         <div className="text-center py-12">
-          <p className="text-xl font-semibold text-white mb-2">
+          <p className="text-xl font-semibold text-[var(--text-primary)] mb-2">
             Songs you like will appear here
           </p>
-          <p className="text-spotify-light-gray">
+          <p className="text-[var(--text-secondary)]">
             Save songs by tapping the heart icon
           </p>
         </div>

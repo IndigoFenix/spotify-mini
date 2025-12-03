@@ -1,5 +1,73 @@
 @import "tailwindcss";
 
+:root {
+  --bg-base: #000000;
+  --bg-primary: #121212;
+  --bg-secondary: #181818;
+  --bg-elevated: #282828;
+  --bg-tertiary: #333333;
+  --bg-highlight: #1a1a1a;
+  --bg-gradient-start: #1f1f1f;
+  --bg-gradient-end: #121212;
+  --text-primary: #ffffff;
+  --text-secondary: #b3b3b3;
+  --text-muted: #757575;
+  --text-inverse: #000000;
+  --border-color: #282828;
+  --accent-color: #1DB954;
+  --accent-color-hover: #1ed760;
+  --search-bg: #ffffff;
+  --search-text: #121212;
+  --search-placeholder: #757575;
+  --search-icon: #535353;
+  --avatar-bg: #535353;
+  --button-primary-bg: #ffffff;
+  --button-primary-text: #000000;
+  --player-border: #282828;
+  --progress-track: #4d4d4d;
+  --progress-fill: #ffffff;
+  --gradient-liked-start: #5b21b6;
+  --gradient-liked-end: #b3b3b3;
+  --error-bg: rgba(239, 68, 68, 0.2);
+  --error-border: #ef4444;
+  --error-text: #fca5a5;
+  --scrollbar-thumb: #535353;
+}
+
+[data-theme="light"] {
+  --bg-base: #e0e0e0;
+  --bg-primary: #ffffff;
+  --bg-secondary: #f5f5f5;
+  --bg-elevated: #e8e8e8;
+  --bg-tertiary: #d8d8d8;
+  --bg-highlight: #efefef;
+  --bg-gradient-start: #f8f8f8;
+  --bg-gradient-end: #ffffff;
+  --text-primary: #121212;
+  --text-secondary: #535353;
+  --text-muted: #757575;
+  --text-inverse: #ffffff;
+  --border-color: #e0e0e0;
+  --accent-color: #1DB954;
+  --accent-color-hover: #1ed760;
+  --search-bg: #e8e8e8;
+  --search-text: #121212;
+  --search-placeholder: #757575;
+  --search-icon: #535353;
+  --avatar-bg: #b3b3b3;
+  --button-primary-bg: #121212;
+  --button-primary-text: #ffffff;
+  --player-border: #e0e0e0;
+  --progress-track: #d0d0d0;
+  --progress-fill: #535353;
+  --gradient-liked-start: #7c3aed;
+  --gradient-liked-end: #535353;
+  --error-bg: rgba(239, 68, 68, 0.1);
+  --error-border: #dc2626;
+  --error-text: #b91c1c;
+  --scrollbar-thumb: #b3b3b3;
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -7,10 +75,11 @@
 }
 
 body {
-  background-color: #121212;
-  color: #fff;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
   min-height: 100vh;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 #root {
@@ -26,12 +95,12 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #535353;
+  background: var(--scrollbar-thumb);
   border-radius: 6px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #727272;
+  background: var(--text-secondary);
 }
 
 .no-scrollbar::-webkit-scrollbar {
@@ -41,6 +110,238 @@ body {
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+.main-container {
+  padding: 10px;
+}
+
+.main-header {
+  padding: 10px;
+  padding-bottom: 0;
+}
+
+button {
+  padding: 0.5rem 1rem;
+}
+
+/* Custom padding classes - edit these to adjust spacing */
+.nav-item {
+  /* Navigation menu items (Home, Search, Your Library) */
+  padding: 10px 15px;
+}
+
+.nav-link {
+  /* Clickable navigation links */
+}
+
+.sidebar-section {
+  /* Sidebar container sections */
+}
+
+.sidebar-title {
+  /* Sidebar section titles like "Spotify Mini" */
+  padding: 10px 15px;
+}
+
+.library-item {
+  /* Library playlist items */
+}
+
+.create-playlist-btn {
+  /* Create playlist button */
+}
+
+.liked-songs-link {
+  /* Liked songs link in sidebar */
+  padding: 10px 15px;
+}
+
+.header-nav-btn {
+  /* Header navigation buttons (back/forward) */
+  color: inherit;
+  padding: 0;
+}
+
+.header-action-btn {
+  /* Header action buttons (theme toggle, login) */
+  padding: 10px;
+}
+
+.user-menu-btn {
+  /* User dropdown button */
+}
+
+.user-dropdown {
+  /* User dropdown menu */
+}
+
+.user-dropdown-item {
+  /* User dropdown menu items */
+}
+
+.page-title {
+  /* Main page titles */
+  margin-bottom: 10px;
+}
+
+.section-title {
+  /* Section titles (Popular Artists, Albums, etc.) */
+  margin-top: 10px;
+  margin-bottom: 10px;
+}
+
+.section-link {
+  /* "Show all" section links */
+}
+
+.album-card {
+  /* Album cards in grids */
+}
+
+.album-card-compact {
+  /* Compact album cards (top row) */
+  span {
+    padding: 10px;
+  }
+}
+
+.artist-card {
+  /* Artist cards in grids */
+  padding: 10px;
+}
+
+.track-card {
+  /* Track cards in grids */
+  padding-bottom: 5px;
+  p {
+    padding-top: 5px;
+  }
+}
+
+.play-btn {
+  /* Play buttons on cards */
+}
+
+.track-row {
+  /* Track list rows */
+}
+
+.track-row-index {
+  /* Track row number/index */
+}
+
+.track-row-info {
+  /* Track row title/artist info */
+}
+
+.track-row-album {
+  /* Track row album column */
+}
+
+.track-row-actions {
+  /* Track row action buttons */
+}
+
+.track-menu {
+  /* Track context menu */
+}
+
+.track-menu-item {
+  /* Track context menu items */
+}
+
+.player-container {
+  /* Bottom player bar */
+}
+
+.player-track-info {
+  /* Player current track info */
+}
+
+.player-controls {
+  /* Player playback controls */
+  .play-button {
+    padding: 0px;
+  }
+}
+
+.player-progress {
+  /* Player progress bar */
+}
+
+.player-volume {
+  /* Player volume controls */
+}
+
+.search-container {
+  /* Search input container */
+}
+
+.search-input {
+  /* Search input field */
+  padding: 10px;
+  padding-left: 60px;
+}
+
+.auth-page {
+  /* Login/Signup page container */
+}
+
+.auth-form {
+  /* Login/Signup form */
+}
+
+.auth-input {
+  /* Login/Signup input fields */
+}
+
+.auth-btn {
+  /* Login/Signup submit button */
+}
+
+.detail-header {
+  /* Album/Artist/Playlist detail page header */
+}
+
+.detail-cover {
+  /* Album/Artist/Playlist cover image */
+}
+
+.detail-title {
+  /* Album/Artist/Playlist title */
+}
+
+.detail-meta {
+  /* Album/Artist/Playlist metadata */
+}
+
+.empty-state {
+  /* Empty state messages */
+}
+
+.loading-spinner {
+  /* Loading spinners */
+}
+
+/* ========================================
+  PAGINATION ELEMENTS
+  ======================================== */
+
+.pagination-container {
+  /* Pagination wrapper */
+}
+
+.pagination-btn {
+  /* Pagination page buttons */
+}
+
+.pagination-ellipsis {
+  /* Pagination ellipsis (...) */
+}
+
+.search-results-count {
+  /* Search results count text */
 }
 
 @theme {
